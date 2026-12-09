@@ -9,7 +9,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 # During the spike, the SDK comes from the sibling wayfold checkout (ADR 0024).
-wayfold-connector = { path = "../../../wayfold/sdk-rust" }
+wayfold-connector = { path = "../../wayfold/sdk/rust" }
 regex-lite = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

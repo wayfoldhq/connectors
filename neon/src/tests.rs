@@ -9,7 +9,7 @@ use wayfold_connector::{
 use crate::Neon;
 
 /// The connector's folder: manifest, fixtures, scenario.
-const DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/..");
+const DIR: &str = env!("CARGO_MANIFEST_DIR");
 
 const ORG: &str = "org-morning-bread-81040908";
 const BASE: &str = "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908";
