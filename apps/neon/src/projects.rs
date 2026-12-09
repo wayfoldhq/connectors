@@ -202,8 +202,15 @@ impl Connection<'_> {
             }
 
             let Some(page) = self.ctx.http.find::<ProjectMembers>(&url, &query)? else {
+                self.ctx.log.info(
+                    "no per-project roles (Neon answered 404)",
+                    &[("project_id", &project.external_id)],
+                );
+
                 return Ok(grants);
             };
+
+            self.log_sources(project, &page.project_members);
 
             for m in page.project_members.iter().filter(|m| m.grant_source == "explicit") {
                 let role = m.explicit_project_permission.clone().or_else(|| m.project_role.clone());
@@ -241,6 +248,36 @@ impl Connection<'_> {
             seen.push(next.clone());
             cursor = next;
         }
+    }
+
+    /// For --debug: how each member reaches the project, so a missing
+    /// project role can be told from one Neon didn't report.
+    fn log_sources(&self, project: &ResourceRef, members: &[ProjectMember]) {
+        let mut counts: Vec<(String, usize)> = Vec::new();
+
+        for m in members {
+            let source = if m.grant_source.is_empty() {
+                "none"
+            } else {
+                m.grant_source.as_str()
+            };
+
+            match counts.iter_mut().find(|(s, _)| s == source) {
+                Some((_, n)) => *n += 1,
+                None => counts.push((source.to_string(), 1)),
+            }
+        }
+
+        let sources: Vec<String> = counts.iter().map(|(s, n)| format!("{s}:{n}")).collect();
+
+        self.ctx.log.info(
+            "project members",
+            &[
+                ("project_id", &project.external_id),
+                ("members", &members.len().to_string()),
+                ("grant_sources", &sources.join(",")),
+            ],
+        );
     }
 
     /// The project a grant names, by id or by name, in this connection's
