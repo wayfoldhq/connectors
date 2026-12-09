@@ -384,28 +384,103 @@ fn offboarding_removes_the_member_and_verify_sees_them_gone() {
 }
 
 #[test]
-fn sync_lists_every_member_and_pending_invitation() {
+fn sync_lists_members_invitations_and_project_shares() {
     let r = from_fixture("sync");
 
     let grants = all_grants(&Neon, &r.ctx).unwrap();
-    let got: Vec<(String, String, GrantState)> = grants
+    let got: Vec<(String, String, String, GrantState)> = grants
         .iter()
-        .map(|g| (g.account.clone().unwrap().email, g.role.clone(), g.state()))
+        .map(|g| {
+            let resource = g.resource.clone().unwrap();
+            let on = format!("{} {}", resource.kind, resource.name).trim().to_string();
+
+            (g.account.clone().unwrap().email, on, g.role.clone(), g.state())
+        })
         .collect();
+
+    let row = |email: &str, on: &str, role: &str, state: GrantState| (email.into(), on.into(), role.into(), state);
 
     assert_eq!(
         got,
         vec![
-            ("sten@example.com".into(), "admin".into(), GrantState::Active),
-            ("new.hire@example.com".into(), "editor".into(), GrantState::Active),
-            (
-                "contractor@elsewhere.example".into(),
-                "viewer".into(),
+            row("sten@example.com", "organization", "admin", GrantState::Active),
+            row("new.hire@example.com", "organization", "editor", GrantState::Active),
+            row(
+                "contractor@elsewhere.example",
+                "organization",
+                "viewer",
                 GrantState::Active
             ),
-            ("kari@example.com".into(), "viewer".into(), GrantState::Pending),
+            row("kari@example.com", "organization", "viewer", GrantState::Pending),
+            // The revoked share of api is left out; web is shared with no one.
+            row(
+                "new.hire@example.com",
+                "project api",
+                "collaborator",
+                GrantState::Active
+            ),
+            row(
+                "outside@agency.example",
+                "project api",
+                "collaborator",
+                GrantState::Active
+            ),
         ]
     );
+
+    r.assert_all_used();
+}
+
+#[test]
+fn project_shares_page_through_every_project() {
+    let project = |n: usize| json!({ "id": format!("calm-lake-{n:08}"), "name": format!("p{n}") });
+    let none = || answer(200, json!({ "project_permissions": [] }));
+
+    let mut interactions = vec![
+        get_members("", "", vec![member("m1", "sten@example.com", "admin", json!({}))]),
+        get_invitations(vec![]),
+        expect(
+            "GET",
+            &format!("{PROJECTS}?org_id={ORG}&limit=25"),
+            answer(
+                200,
+                json!({ "projects": (1..=25).map(project).collect::<Vec<_>>(), "pagination": { "cursor": "calm-lake-00000025" } }),
+            ),
+        ),
+    ];
+
+    for n in 1..=25 {
+        interactions.push(expect(
+            "GET",
+            &format!("{PROJECTS}/calm-lake-{n:08}/permissions"),
+            none(),
+        ));
+    }
+
+    interactions.push(expect(
+        "GET",
+        &format!("{PROJECTS}?org_id={ORG}&limit=25&cursor=calm-lake-00000025"),
+        answer(
+            200,
+            json!({ "projects": [project(26)], "pagination": { "cursor": "calm-lake-00000026" } }),
+        ),
+    ));
+
+    let share = json!({ "project_permissions": [{ "id": "perm-9", "granted_to_email": "late@example.com", "granted_at": "2026-10-18T09:00:00Z" }] });
+
+    interactions.push(expect(
+        "GET",
+        &format!("{PROJECTS}/calm-lake-00000026/permissions"),
+        answer(200, share),
+    ));
+
+    let r = run(interactions);
+    let grants = all_grants(&Neon, &r.ctx).unwrap();
+
+    let last = grants.last().unwrap();
+
+    assert_eq!(last.account.clone().unwrap().email, "late@example.com");
+    assert_eq!(last.resource.clone().unwrap().name, "p26");
 
     r.assert_all_used();
 }

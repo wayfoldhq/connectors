@@ -1,11 +1,11 @@
 use std::sync::LazyLock;
 
 use regex_lite::Regex;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::json;
 use wayfold_connector::{
-    AccountRef, Code, Error, Expectation, Grant, GrantResponse, GrantState, Outcome, ResourceRef, Result,
-    RevokeResponse, VerifyResponse, escape, same_email,
+    AccountRef, Code, Error, Expectation, Grant, GrantResponse, GrantState, GrantsPage, Outcome, ResourceRef, Result,
+    RevokeResponse, VerifyResponse, encode_cursor, escape, same_email,
 };
 
 use crate::{Connection, PROJECT_LEVEL, with_key_hint};
@@ -30,6 +30,40 @@ struct Permissions {
 #[derive(Deserialize)]
 struct ProjectsPage {
     projects: Vec<Project>,
+
+    #[serde(default)]
+    pagination: Option<Pagination>,
+
+    /// Projects Neon knows of but couldn't read in time.
+    #[serde(default)]
+    unavailable_project_ids: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct Pagination {
+    cursor: String,
+}
+
+/// Projects read per call. Each one costs a request for its shares, so a
+/// call makes at most 26.
+const PROJECTS_PER_PAGE: usize = 25;
+
+/// Where list_grants is. Without `projects` it's in the organization's
+/// members (the members cursor); with it, in the projects.
+#[derive(Default, Deserialize, Serialize)]
+pub(crate) struct GrantsCursor {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub projects: Option<ProjectsCursor>,
+}
+
+/// Neon's cursor for the next page of projects, and the ones already seen.
+#[derive(Default, Deserialize, Serialize)]
+pub(crate) struct ProjectsCursor {
+    #[serde(default)]
+    cursor: String,
+
+    #[serde(default)]
+    seen: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -53,6 +87,66 @@ fn share_grant(project: &ResourceRef, p: &Permission) -> Grant {
 }
 
 impl Connection<'_> {
+    /// One page of the organization's projects, with each one's shares
+    /// (revoked ones left out). A page shorter than asked for is the last.
+    pub(crate) fn project_grants(&self, mut state: ProjectsCursor) -> Result<GrantsPage> {
+        let limit = PROJECTS_PER_PAGE.to_string();
+        let mut query = vec![("org_id", self.org_id.as_str()), ("limit", limit.as_str())];
+
+        if !state.cursor.is_empty() {
+            query.push(("cursor", state.cursor.as_str()));
+        }
+
+        let page: ProjectsPage = self.ctx.http.get(&self.url("/projects"), &query)?;
+
+        if !page.unavailable_project_ids.is_empty() {
+            self.ctx.log.warn(
+                "Neon couldn't read some projects in time; their shares are missing",
+                &[("project_ids", &page.unavailable_project_ids.join(","))],
+            );
+        }
+
+        let mut grants = Vec::new();
+
+        for project in &page.projects {
+            let resource = ResourceRef {
+                kind: "project".into(),
+                external_id: project.id.clone(),
+                name: project.name.clone(),
+            };
+
+            let all: Permissions = self.ctx.http.get(&self.permissions_url(&resource), &[])?;
+
+            for p in all.project_permissions.iter().filter(|p| p.revoked_at.is_none()) {
+                grants.push(share_grant(&resource, p));
+            }
+        }
+
+        let next = page.pagination.map(|p| p.cursor).unwrap_or_default();
+
+        if page.projects.len() < PROJECTS_PER_PAGE || next.is_empty() {
+            return Ok(GrantsPage {
+                grants,
+                next_cursor: Vec::new(),
+            });
+        }
+
+        if state.seen.contains(&next) {
+            return Err(Error::new(
+                Code::Upstream,
+                "Neon returned the same projects cursor twice",
+            ));
+        }
+
+        state.seen.push(next.clone());
+        state.cursor = next;
+
+        Ok(GrantsPage {
+            grants,
+            next_cursor: encode_cursor(&GrantsCursor { projects: Some(state) })?,
+        })
+    }
+
     /// The project a grant names, by id or by name, in this connection's
     /// organization.
     fn resolve_project(&self, resource: &ResourceRef) -> Result<ResourceRef> {

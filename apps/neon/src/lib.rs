@@ -103,7 +103,7 @@ fn is_project(resource: Option<&ResourceRef>) -> bool {
 }
 
 impl Connector for Neon {
-    /// The organization only: listing project shares would read every project.
+    /// Organization roles and pending invitations, then project shares.
     fn list_grants(&self, ctx: &Ctx, cursor: &[u8]) -> Result<GrantsPage> {
         Connection::new(ctx)?.list_grants(cursor)
     }

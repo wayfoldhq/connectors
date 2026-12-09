@@ -144,6 +144,24 @@
     {
       "request": {
         "method": "GET",
+        "url": "https://console.neon.tech/api/v2/projects?org_id=org-morning-bread-81040908&limit=25"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "projects": [],
+          "pagination": {
+            "cursor": "none"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
         "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members?limit=100"
       },
       "response": {

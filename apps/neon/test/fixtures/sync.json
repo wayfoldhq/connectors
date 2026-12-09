@@ -1,5 +1,5 @@
 {
-  "source": "synthetic, shaped from the Neon OpenAPI spec v2 (neon.com/api_spec/release/v2.json, 2026-10-17). Sync: everyone in the organization (two members known to Wayfold, one not) and one pending invitation. Re-record against a test org.",
+  "source": "synthetic, shaped from the Neon OpenAPI spec v2 (neon.com/api_spec/release/v2.json, 2026-10-17). Sync: everyone in the organization (two members known to Wayfold, one not) and one pending invitation. Re-record against a test org. Projects: api is shared with a member, with someone outside the organization, and once revoked; web with no one.",
   "interactions": [
     {
       "request": {
@@ -81,6 +81,82 @@
               "invited_at": "2026-10-01T08:30:00Z"
             }
           ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/projects?org_id=org-morning-bread-81040908&limit=25"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "projects": [
+            {
+              "id": "small-sound-12345678",
+              "name": "api",
+              "org_id": "org-morning-bread-81040908"
+            },
+            {
+              "id": "quiet-river-87654321",
+              "name": "web",
+              "org_id": "org-morning-bread-81040908"
+            }
+          ],
+          "pagination": {
+            "cursor": "quiet-river-87654321"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/projects/small-sound-12345678/permissions"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "project_permissions": [
+            {
+              "id": "perm-1",
+              "granted_to_email": "new.hire@example.com",
+              "granted_at": "2026-10-20T08:00:00Z"
+            },
+            {
+              "id": "perm-2",
+              "granted_to_email": "outside@agency.example",
+              "granted_at": "2026-10-21T08:00:00Z"
+            },
+            {
+              "id": "perm-3",
+              "granted_to_email": "contractor@elsewhere.example",
+              "granted_at": "2026-09-01T08:00:00Z",
+              "revoked_at": "2026-10-01T08:00:00Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/projects/quiet-river-87654321/permissions"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "project_permissions": []
         }
       }
     }

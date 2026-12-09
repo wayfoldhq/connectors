@@ -6,6 +6,7 @@ use wayfold_connector::{
     same_email,
 };
 
+use crate::projects::{GrantsCursor, ProjectsCursor};
 use crate::{Connection, PAGE_SIZE, with_key_hint};
 
 #[derive(Clone, Debug, Deserialize)]
@@ -203,16 +204,29 @@ impl Connection<'_> {
         })
     }
 
+    /// The organization's members and pending invitations, then every
+    /// project's shares.
     pub(crate) fn list_grants(&self, cursor: &[u8]) -> Result<GrantsPage> {
+        let phase: GrantsCursor = decode_cursor(cursor)?;
+
+        if let Some(projects) = phase.projects {
+            return self.project_grants(projects);
+        }
+
         let page = self.read_org_page(cursor)?;
         let mut grants: Vec<Grant> = page.members.iter().map(|m| self.member_grant(m)).collect();
 
         grants.extend(page.pending.iter().map(|i| self.invitation_grant(i)));
 
-        Ok(GrantsPage {
-            grants,
-            next_cursor: page.next,
-        })
+        let mut next_cursor = page.next;
+
+        if next_cursor.is_empty() {
+            next_cursor = encode_cursor(&GrantsCursor {
+                projects: Some(ProjectsCursor::default()),
+            })?;
+        }
+
+        Ok(GrantsPage { grants, next_cursor })
     }
 
     /// Pages through members within one call until one matches the account.

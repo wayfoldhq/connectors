@@ -2,7 +2,7 @@
 
 For contributors. User-facing docs live in [docs/](docs/).
 
-Manages **organization membership** in [Neon](https://neon.com): list members and pending invitations, invite, change role, remove. Project-level access and Postgres roles are not covered yet.
+Manages **organization membership** in [Neon](https://neon.com): list members and pending invitations, invite, change role, remove. **Project shares**: list who each project is shared with, share, unshare. Postgres roles are not covered.
 
 API reference: `https://neon.com/api_spec/release/v2.json` (base URL `https://console.neon.tech/api/v2`). Verified against the spec on 2026-10-17.
 
@@ -35,3 +35,5 @@ Recording makes real changes: the lifecycle test changes the role of `ola@exampl
 - **No expiring access.** Neon has no native expiry for org membership; Wayfold's engine handles expiry.
 - **Rate limit:** 700 requests/min per account; the manifest throttles to 600.
 - OAuth exists (`oauth2.neon.tech`), but only for Neon's commercial partners, so customers connect with an API key.
+- **Listing project shares reads every project.** `GET /projects?org_id=…` pages by cursor (a page shorter than the limit is the last), then one `GET /projects/{id}/permissions` per project. 25 projects per call, so at most 26 requests a call. Projects Neon can't read in time (`unavailable_project_ids`) are logged as a warning and their shares are missing.
+- **A project can be shared with anyone's email**, not only members. Such a person has no organization account; the share is their only grant.
