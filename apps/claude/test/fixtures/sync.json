@@ -1,0 +1,205 @@
+{
+  "source": "synthetic, shaped from platform.claude.com/docs/en/manage-claude/user-management (2026-10-17). Re-record against a test organization.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/users?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "user",
+              "id": "user_01Sten",
+              "email": "sten@acme.example",
+              "name": "Sten",
+              "role": "primary_owner",
+              "added_at": "2026-01-10T09:00:00Z"
+            },
+            {
+              "type": "user",
+              "id": "user_01Ola",
+              "email": "Ola@Acme.example",
+              "name": "Ola",
+              "role": "user",
+              "added_at": "2026-01-10T09:00:00Z"
+            }
+          ],
+          "has_more": true,
+          "first_id": "user_01Sten",
+          "last_id": "user_01Ola"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/users?limit=1000&after_id=user_01Ola"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "user",
+              "id": "user_01Kari",
+              "email": "kari@acme.example",
+              "name": "Kari",
+              "role": "managed",
+              "added_at": "2026-01-10T09:00:00Z"
+            }
+          ],
+          "has_more": false,
+          "first_id": "user_01Kari",
+          "last_id": "user_01Kari"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/invites?limit=1000&statuses[]=pending"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "invite",
+              "id": "invite_01New",
+              "email": "new.hire@acme.example",
+              "role": "user",
+              "status": "pending",
+              "invited_at": "2026-10-18T08:00:00Z",
+              "expires_at": "2026-11-08T08:00:00Z"
+            },
+            {
+              "type": "invite",
+              "id": "invite_01Ola",
+              "email": "ola@acme.example",
+              "role": "user",
+              "status": "pending",
+              "invited_at": "2026-01-01T08:00:00Z",
+              "expires_at": "2026-01-22T08:00:00Z"
+            }
+          ],
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/rbac_groups?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "rbac_group",
+              "id": "rbacgrp_01Eng",
+              "name": "Engineering",
+              "created_at": "2026-01-10T09:00:00Z",
+              "updated_at": "2026-01-10T09:00:00Z",
+              "role_ids": [],
+              "source_type": "direct"
+            },
+            {
+              "type": "rbac_group",
+              "id": "rbacgrp_01Okta",
+              "name": "okta-design",
+              "created_at": "2026-02-01T09:00:00Z",
+              "updated_at": "2026-02-01T09:00:00Z",
+              "role_ids": [],
+              "source_type": "scim"
+            }
+          ],
+          "next_page": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/rbac_groups/rbacgrp_01Eng/members?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "user_id": "user_01Ola",
+              "email": "ola@acme.example",
+              "rbac_group_id": "rbacgrp_01Eng",
+              "created_at": "2026-03-01T09:00:00Z"
+            }
+          ],
+          "next_page": "page_2"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/rbac_groups/rbacgrp_01Eng/members?limit=1000&page=page_2"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "user_id": "user_01Kari",
+              "rbac_group_id": "rbacgrp_01Eng",
+              "created_at": "2026-03-02T09:00:00Z"
+            }
+          ],
+          "next_page": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/rbac_groups/rbacgrp_01Okta/members?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "user_id": "user_01Kari",
+              "email": "kari@acme.example",
+              "rbac_group_id": "rbacgrp_01Okta",
+              "created_at": "2026-03-03T09:00:00Z"
+            }
+          ],
+          "next_page": null
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 # Planned: listed in the catalog, not usable yet. Access researched (see README);
 # brand color unverified.
 id: gemini-enterprise
+version: 0.0.0
+contract: 1
 name: Gemini Enterprise
 description: Gemini Enterprise licenses — assign and remove licenses for people in your Google Cloud project.
 status: planned
@@ -14,4 +16,3 @@ auth:
 hosts: [discoveryengine.googleapis.com]
 resources: [license]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

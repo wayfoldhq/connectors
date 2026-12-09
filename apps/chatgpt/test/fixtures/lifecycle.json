@@ -1,0 +1,467 @@
+{
+  "source": "synthetic, shaped from the ChatGPT Admin API spec v2.5.39 (2026-10-15). Re-record against a test workspace.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/users?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "workspace.user",
+              "id": "user-sten",
+              "email": "sten@example.com",
+              "name": "Sten",
+              "role": "owner",
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            },
+            {
+              "object": "workspace.user",
+              "id": "user-ola",
+              "email": "ola@example.com",
+              "name": "Ola",
+              "role": "member",
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            }
+          ],
+          "first_id": "user-sten",
+          "last_id": "user-ola",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/invites?limit=1000&status=pending"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "workspace.invite",
+              "id": "inv-pending",
+              "email": "pending@example.com",
+              "role": "member",
+              "status": "pending",
+              "created_at": 1760000000,
+              "last_sent_at": 1760000000,
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            }
+          ],
+          "first_id": "inv-pending",
+          "last_id": "inv-pending",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/users?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "workspace.user",
+              "id": "user-sten",
+              "email": "sten@example.com",
+              "name": "Sten",
+              "role": "owner",
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            },
+            {
+              "object": "workspace.user",
+              "id": "user-ola",
+              "email": "ola@example.com",
+              "name": "Ola",
+              "role": "member",
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            }
+          ],
+          "first_id": "user-sten",
+          "last_id": "user-ola",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/invites?limit=1000&status=pending"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "workspace.invite",
+              "id": "inv-pending",
+              "email": "pending@example.com",
+              "role": "member",
+              "status": "pending",
+              "created_at": 1760000000,
+              "last_sent_at": 1760000000,
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            }
+          ],
+          "first_id": "inv-pending",
+          "last_id": "inv-pending",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/groups?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "object": "directory.workspace.group",
+              "id": "grp-eng",
+              "workspace_id": "6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b",
+              "name": "Engineering",
+              "created_at": 1750000000,
+              "member_count": 1,
+              "source": "manual",
+              "scim": null
+            }
+          ],
+          "has_more": false,
+          "cursor": null,
+          "last_id": "grp-eng"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/groups/grp-eng/users?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "workspace.user",
+              "id": "user-ola",
+              "email": "ola@example.com",
+              "name": "Ola",
+              "role": "member",
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            }
+          ],
+          "first_id": "user-ola",
+          "last_id": "user-ola",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/users?email=kari@example.com"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [],
+          "first_id": null,
+          "last_id": null,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/invites?limit=1000&status=pending"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "workspace.invite",
+              "id": "inv-pending",
+              "email": "pending@example.com",
+              "role": "member",
+              "status": "pending",
+              "created_at": 1760000000,
+              "last_sent_at": 1760000000,
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            }
+          ],
+          "first_id": "inv-pending",
+          "last_id": "inv-pending",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/invites",
+        "body": {
+          "email": "kari@example.com",
+          "role": "member"
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "workspace.invite",
+          "id": "inv-kari",
+          "email": "kari@example.com",
+          "role": "member",
+          "status": "pending",
+          "created_at": 1760000000,
+          "last_sent_at": 1760000000,
+          "seat_type": "chatgpt",
+          "is_scim_managed": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/users?email=kari@example.com"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [],
+          "first_id": null,
+          "last_id": null,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/invites?limit=1000&status=pending"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "workspace.invite",
+              "id": "inv-pending",
+              "email": "pending@example.com",
+              "role": "member",
+              "status": "pending",
+              "created_at": 1760000000,
+              "last_sent_at": 1760000000,
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            },
+            {
+              "object": "workspace.invite",
+              "id": "inv-kari",
+              "email": "kari@example.com",
+              "role": "member",
+              "status": "pending",
+              "created_at": 1760000000,
+              "last_sent_at": 1760000000,
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            }
+          ],
+          "first_id": "inv-pending",
+          "last_id": "inv-kari",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/users?email=kari@example.com"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [],
+          "first_id": null,
+          "last_id": null,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/invites?limit=1000&status=pending"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "workspace.invite",
+              "id": "inv-pending",
+              "email": "pending@example.com",
+              "role": "member",
+              "status": "pending",
+              "created_at": 1760000000,
+              "last_sent_at": 1760000000,
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            },
+            {
+              "object": "workspace.invite",
+              "id": "inv-kari",
+              "email": "kari@example.com",
+              "role": "member",
+              "status": "pending",
+              "created_at": 1760000000,
+              "last_sent_at": 1760000000,
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            }
+          ],
+          "first_id": "inv-pending",
+          "last_id": "inv-kari",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/invites/inv-kari"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "workspace.invite.deleted",
+          "id": "inv-kari",
+          "deleted": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/users?email=kari@example.com"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [],
+          "first_id": null,
+          "last_id": null,
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.chatgpt.com/v1/manage/workspaces/6b0f9a6e-1c2d-4e5f-8a9b-0c1d2e3f4a5b/invites?limit=1000&status=pending"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "workspace.invite",
+              "id": "inv-pending",
+              "email": "pending@example.com",
+              "role": "member",
+              "status": "pending",
+              "created_at": 1760000000,
+              "last_sent_at": 1760000000,
+              "seat_type": "chatgpt",
+              "is_scim_managed": false
+            }
+          ],
+          "first_id": "inv-pending",
+          "last_id": "inv-pending",
+          "has_more": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+id: entra-id
+version: 0.1.0
+contract: 1
+name: Microsoft Entra ID
+description: People and groups in Microsoft Entra ID (Azure AD) — sign-in access, group membership, and the third-party apps your team has connected.
+status: beta
+category: identity
+brand:
+  color: "#0078D4"
+  source: https://learn.microsoft.com/en-us/entra/architecture/architecture-icons
+auth:
+  type: app_install
+  # App-only (client credentials). Wayfold mints a short-lived Graph token per
+  # job; the connector never sees the client secret or the token.
+  token:
+    type: client_credentials
+    url: https://login.microsoftonline.com/{tenant_id}/oauth2/v2.0/token
+    scope: https://graph.microsoft.com/.default
+  # Microsoft Graph application permissions (admin consent).
+  modes:
+    read: [User.Read.All, GroupMember.Read.All, Application.Read.All, DelegatedPermissionGrant.Read.All]
+    manage:
+      - User.Read.All
+      - GroupMember.Read.All
+      - Application.Read.All
+      - DelegatedPermissionGrant.Read.All
+      - GroupMember.ReadWrite.All
+      - User.EnableDisableAccount.All
+      - User.RevokeSessions.All
+hosts: [graph.microsoft.com]
+rate_limit:
+  per_minute: 1200
+config:
+  tenant_id:
+    title: Tenant ID
+    description: The directory (tenant) ID, a GUID. Shown in the Entra admin center under Overview.
+    pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+# tenant: sign-in access (role "user"). group: group membership (role "member").
+resources: [tenant, group]
+capabilities:
+  list_accounts: true
+  invite: false
+  set_role: [user, member]
+  remove: true
+  usage: false
+  discover: true
+never: [read_mail, read_files, create_users, delete_users, manage_admin_roles]
+offboarding: [disable_sign_in, revoke_sessions, remove_from_groups]
+runtime: [cloud, runner]

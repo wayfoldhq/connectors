@@ -1,0 +1,5 @@
+# Test connection config and the replayed scenarios (fixtures in test/fixtures/).
+config: {}
+lifecycle:
+  fixture: lifecycle
+  intent: { account: { email: ola@example.com }, resource: { kind: workspace, externalId: wrkspc_01Backend }, role: workspace_developer }

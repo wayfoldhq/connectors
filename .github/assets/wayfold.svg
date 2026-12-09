@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wayfold">
+  <!-- Placeholder mark until Wayfold has a logo: a path that folds back on itself. -->
+  <rect width="64" height="64" rx="16" fill="#1F3A5F"/>
+  <path d="M14 20 L24 44 L32 28 L40 44 L50 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 20 L40 20" fill="none" stroke="#8FB8E8" stroke-width="5" stroke-linecap="round"/>
+</svg>

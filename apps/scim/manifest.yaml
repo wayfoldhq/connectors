@@ -3,6 +3,8 @@
 # block's settings come from the connection. Planned until the host can take
 # the allowed host from the connection (see README).
 id: scim
+version: 0.0.0
+contract: 1
 name: SCIM app
 description: Any app with a standard SCIM 2.0 endpoint — add people, put them in groups, and remove them when they leave.
 status: planned
@@ -51,4 +53,3 @@ scim:
 never: [billing]
 offboarding: [remove_from_org, remove_from_groups]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

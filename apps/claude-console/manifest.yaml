@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+id: claude-console
+version: 0.1.0
+contract: 1
+name: Claude Console
+description: Claude Console (Anthropic API) organization members and workspaces — invite developers, set their role, add them to workspaces, and remove them when they leave.
+status: beta
+category: ai
+brand:
+  color: "#D97757"   # the Claude symbol's fill, hsl(14.8, 63.1%, 59.6%)
+  # logo.svg: the Claude symbol (commons.wikimedia.org/wiki/File:Claude_AI_symbol.svg), a trademark of Anthropic
+  source: https://www.anthropic.com/press-kit
+auth:
+  type: api_key
+  inject:
+    header: x-api-key
+    prefix: ""
+  key:
+    read: Admin API key (sk-ant-admin01-…) from platform.claude.com/settings/admin-keys, created by an organization admin
+    manage: Same Admin API key
+hosts: [api.anthropic.com]
+rate_limit:
+  per_minute: 90
+config: {}
+# organization: user | developer | billing | claude_code_user (admin can't be set through the API)
+# workspace: workspace_user | workspace_restricted_developer | workspace_developer | workspace_admin
+resources: [organization, workspace]
+capabilities:
+  list_accounts: true
+  invite: true
+  set_role: [user, developer, billing, claude_code_user, workspace_user, workspace_restricted_developer, workspace_developer, workspace_admin]
+  # Most access first, per resource kind. billing is a separate axis (billing, no keys), so it's off the ladder.
+  access_levels: [developer, claude_code_user, user, workspace_admin, workspace_developer, workspace_restricted_developer, workspace_user]
+  remove: true
+never: [read_prompts, create_api_keys, change_billing]
+offboarding: [remove_from_organization, cancel_invitation]
+runtime: [cloud, runner]

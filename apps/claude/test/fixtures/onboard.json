@@ -1,0 +1,104 @@
+{
+  "source": "synthetic, shaped from platform.claude.com/docs/en/manage-claude/user-management (2026-10-17).",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/users?limit=1000&email=kari@acme.example"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [],
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/invites?limit=1000&email=kari@acme.example&statuses[]=pending"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [],
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/organizations/invites",
+        "body": {
+          "email": "kari@acme.example",
+          "role": "user"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "type": "invite",
+          "id": "invite_01Kari",
+          "email": "kari@acme.example",
+          "role": "user",
+          "status": "pending",
+          "invited_at": "2026-10-19T08:00:00Z",
+          "expires_at": "2026-11-09T08:00:00Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/users?limit=1000&email=kari@acme.example"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [],
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/invites?limit=1000&email=kari@acme.example&statuses[]=pending"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "invite",
+              "id": "invite_01Kari",
+              "email": "kari@acme.example",
+              "role": "user",
+              "status": "pending",
+              "invited_at": "2026-10-19T08:00:00Z",
+              "expires_at": "2026-11-09T08:00:00Z"
+            }
+          ],
+          "has_more": false
+        }
+      }
+    }
+  ]
+}

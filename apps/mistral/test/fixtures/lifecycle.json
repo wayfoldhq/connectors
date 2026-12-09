@@ -1,0 +1,495 @@
+{
+  "source": "synthetic, shaped from docs.mistral.ai/api/endpoint/beta/admin/users (2026-10-17). Re-record against a test organization.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users?page=1&page_size=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "uuid": "u-sten",
+              "email": "sten@example.com",
+              "first_name": "Sten",
+              "last_name": null,
+              "name": null,
+              "created_at": "2026-01-10T09:00:00Z",
+              "oid_id": null,
+              "raw_role": "organization_admin",
+              "raw_roles": [
+                "organization_admin"
+              ],
+              "is_sso_outsider": false,
+              "subscription_types": [
+                "CHAT",
+                "MISTRAL_CODE"
+              ],
+              "subscriptions": [],
+              "workspaces": []
+            },
+            {
+              "uuid": "u-ola",
+              "email": "ola@example.com",
+              "first_name": "Ola",
+              "last_name": null,
+              "name": null,
+              "created_at": "2026-01-10T09:00:00Z",
+              "oid_id": null,
+              "raw_role": "member",
+              "raw_roles": [
+                "member"
+              ],
+              "is_sso_outsider": false,
+              "subscription_types": [
+                "CHAT"
+              ],
+              "subscriptions": [],
+              "workspaces": []
+            }
+          ],
+          "invites": [],
+          "page": 1,
+          "page_size": 100,
+          "total": 2
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users-invite"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "email": "pending@example.com",
+            "invite_uuid": "inv-pending",
+            "role": "member",
+            "roles": [
+              "member"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users?page=1&page_size=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "uuid": "u-sten",
+              "email": "sten@example.com",
+              "first_name": "Sten",
+              "last_name": null,
+              "name": null,
+              "created_at": "2026-01-10T09:00:00Z",
+              "oid_id": null,
+              "raw_role": "organization_admin",
+              "raw_roles": [
+                "organization_admin"
+              ],
+              "is_sso_outsider": false,
+              "subscription_types": [
+                "CHAT",
+                "MISTRAL_CODE"
+              ],
+              "subscriptions": [],
+              "workspaces": []
+            },
+            {
+              "uuid": "u-ola",
+              "email": "ola@example.com",
+              "first_name": "Ola",
+              "last_name": null,
+              "name": null,
+              "created_at": "2026-01-10T09:00:00Z",
+              "oid_id": null,
+              "raw_role": "member",
+              "raw_roles": [
+                "member"
+              ],
+              "is_sso_outsider": false,
+              "subscription_types": [
+                "CHAT"
+              ],
+              "subscriptions": [],
+              "workspaces": []
+            }
+          ],
+          "invites": [],
+          "page": 1,
+          "page_size": 100,
+          "total": 2
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users-invite"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "email": "pending@example.com",
+            "invite_uuid": "inv-pending",
+            "role": "member",
+            "roles": [
+              "member"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users?email=kari@example.com&page=1&page_size=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [],
+          "invites": [],
+          "page": 1,
+          "page_size": 100,
+          "total": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users-invite"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "email": "pending@example.com",
+            "invite_uuid": "inv-pending",
+            "role": "member",
+            "roles": [
+              "member"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.mistral.ai/v1/admin/users-invite",
+        "body": {
+          "email": "kari@example.com",
+          "role_names": [
+            "member"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "already_members": [],
+          "invalid_emails": [],
+          "invited_members_count": 1
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users-invite"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "email": "pending@example.com",
+            "invite_uuid": "inv-pending",
+            "role": "member",
+            "roles": [
+              "member"
+            ]
+          },
+          {
+            "email": "kari@example.com",
+            "invite_uuid": "inv-kari",
+            "role": "member",
+            "roles": [
+              "member"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users?page=1&page_size=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "uuid": "u-sten",
+              "email": "sten@example.com",
+              "first_name": "Sten",
+              "last_name": null,
+              "name": null,
+              "created_at": "2026-01-10T09:00:00Z",
+              "oid_id": null,
+              "raw_role": "organization_admin",
+              "raw_roles": [
+                "organization_admin"
+              ],
+              "is_sso_outsider": false,
+              "subscription_types": [
+                "CHAT",
+                "MISTRAL_CODE"
+              ],
+              "subscriptions": [],
+              "workspaces": []
+            },
+            {
+              "uuid": "u-ola",
+              "email": "ola@example.com",
+              "first_name": "Ola",
+              "last_name": null,
+              "name": null,
+              "created_at": "2026-01-10T09:00:00Z",
+              "oid_id": null,
+              "raw_role": "member",
+              "raw_roles": [
+                "member"
+              ],
+              "is_sso_outsider": false,
+              "subscription_types": [
+                "CHAT"
+              ],
+              "subscriptions": [],
+              "workspaces": []
+            }
+          ],
+          "invites": [],
+          "page": 1,
+          "page_size": 100,
+          "total": 2
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users-invite"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "email": "pending@example.com",
+            "invite_uuid": "inv-pending",
+            "role": "member",
+            "roles": [
+              "member"
+            ]
+          },
+          {
+            "email": "kari@example.com",
+            "invite_uuid": "inv-kari",
+            "role": "member",
+            "roles": [
+              "member"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users?email=kari@example.com&page=1&page_size=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [],
+          "invites": [],
+          "page": 1,
+          "page_size": 100,
+          "total": 0
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users-invite"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "email": "pending@example.com",
+            "invite_uuid": "inv-pending",
+            "role": "member",
+            "roles": [
+              "member"
+            ]
+          },
+          {
+            "email": "kari@example.com",
+            "invite_uuid": "inv-kari",
+            "role": "member",
+            "roles": [
+              "member"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.mistral.ai/v1/admin/users-invite/inv-kari"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "message": "Invitation deleted"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users?page=1&page_size=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "uuid": "u-sten",
+              "email": "sten@example.com",
+              "first_name": "Sten",
+              "last_name": null,
+              "name": null,
+              "created_at": "2026-01-10T09:00:00Z",
+              "oid_id": null,
+              "raw_role": "organization_admin",
+              "raw_roles": [
+                "organization_admin"
+              ],
+              "is_sso_outsider": false,
+              "subscription_types": [
+                "CHAT",
+                "MISTRAL_CODE"
+              ],
+              "subscriptions": [],
+              "workspaces": []
+            },
+            {
+              "uuid": "u-ola",
+              "email": "ola@example.com",
+              "first_name": "Ola",
+              "last_name": null,
+              "name": null,
+              "created_at": "2026-01-10T09:00:00Z",
+              "oid_id": null,
+              "raw_role": "member",
+              "raw_roles": [
+                "member"
+              ],
+              "is_sso_outsider": false,
+              "subscription_types": [
+                "CHAT"
+              ],
+              "subscriptions": [],
+              "workspaces": []
+            }
+          ],
+          "invites": [],
+          "page": 1,
+          "page_size": 100,
+          "total": 2
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.mistral.ai/v1/admin/users-invite"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": [
+          {
+            "email": "pending@example.com",
+            "invite_uuid": "inv-pending",
+            "role": "member",
+            "roles": [
+              "member"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

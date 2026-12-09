@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+id: openai
+version: 0.1.0
+contract: 1
+name: OpenAI API Platform
+description: OpenAI API organization members and project access — invite developers, put them in projects, and remove them when they leave.
+status: beta
+category: ai
+brand:
+  color: "#000000"   # openai.com/brand states no hex
+  source: https://openai.com/brand/
+auth:
+  type: api_key
+  key:
+    read: Admin API key from platform.openai.com/settings/organization/admin-keys (created by an organization owner)
+    manage: Same Admin API key
+hosts: [api.openai.com]
+config: {}
+# organization: role owner | reader. project: role owner | member.
+resources: [organization, project]
+capabilities:
+  list_accounts: true
+  invite: true
+  set_role: [owner, reader, member]
+  remove: true
+never: [read_conversations, create_api_keys, change_billing]
+offboarding: [remove_from_organization, cancel_invitation]
+runtime: [cloud, runner]

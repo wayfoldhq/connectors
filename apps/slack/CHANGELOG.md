@@ -1,6 +1,6 @@
-# @wayfold/connector-slack
+# Slack
 
-## 0.0.0
+## 0.1.0
 
 - Config-only SCIM connector: accounts and user.
 # @wayfold/connector-groups

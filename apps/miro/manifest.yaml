@@ -2,6 +2,8 @@
 # Planned: listed in the catalog, not usable yet. Access researched (see README);
 # brand color unverified.
 id: miro
+version: 0.0.0
+contract: 1
 name: Miro
 description: Miro organization members, licenses and user groups — add people, set their license and groups, and remove them when they leave.
 status: planned
@@ -14,4 +16,3 @@ auth:
 hosts: [miro.com]
 resources: [app, group]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

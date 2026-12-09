@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
 # Config-only: the scim block below is the whole implementation.
 id: slack
+version: 0.1.0
+contract: 1
 name: Slack
 description: Slack accounts and user groups through Slack's SCIM API — add people, put them in user groups, and deactivate them when they leave.
 status: beta
@@ -33,4 +35,3 @@ scim:
 never: [read_messages, change_owners_or_admins, delete_users]
 offboarding: [deactivate_account, remove_from_user_groups]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["apps/neon", "apps/github", "apps/scim"]
+members = ["apps/chatgpt", "apps/claude", "apps/claude-console", "apps/cursor", "apps/entra-id", "apps/github", "apps/mistral", "apps/neon", "apps/openai", "apps/scim"]
 
 # Small plugins: size over speed, one codegen unit, no unwinding.
 [profile.release]

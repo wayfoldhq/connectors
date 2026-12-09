@@ -62,7 +62,8 @@ tasks:
           var: CONNECTORS
         cmd: |
           if grep -q '^status: planned' apps/{{.ITEM}}/manifest.yaml; then echo "{{.ITEM}} is planned; skipped"; exit 0; fi
-          plugin={{.ITEM}}
+          if [ ! -f apps/{{.ITEM}}/test/scenario.yaml ]; then echo "{{.ITEM}} has no lifecycle scenario; skipped"; exit 0; fi
+          plugin=$(echo {{.ITEM}} | tr - _)
           [ -f apps/{{.ITEM}}/Cargo.toml ] || plugin=scim
           {{.WAYFOLD}} connector test apps/{{.ITEM}} --wasm {{.WASM}}/$plugin.wasm --wasi=false
 
@@ -88,6 +89,11 @@ tasks:
     cmds:
       - "{{.WAYFOLD}} connector catalog . --check"
 
+  version:check:
+    desc: Fail if a connector changed without a new version, or its CHANGELOG lacks one
+    cmds:
+      - scripts/version-check.sh {{.C}}
+
   ci:
     desc: Everything CI runs
     cmds:
@@ -95,3 +101,4 @@ tasks:
       - task: test
       - task: check
       - task: catalog:check
+      - task: version:check

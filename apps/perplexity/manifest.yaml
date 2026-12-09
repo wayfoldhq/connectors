@@ -2,6 +2,8 @@
 # Planned: listed in the catalog, not usable yet. Access researched (see README);
 # brand color unverified.
 id: perplexity
+version: 0.0.0
+contract: 1
 name: Perplexity
 description: Perplexity Enterprise members — add people, set Admin or Member, and remove them when they leave.
 status: planned
@@ -13,4 +15,3 @@ auth:
   type: api_key
 resources: [app, group]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

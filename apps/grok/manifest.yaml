@@ -2,6 +2,8 @@
 # Planned: listed in the catalog, not usable yet. Access researched (see README);
 # brand color unverified.
 id: grok
+version: 0.0.0
+contract: 1
 name: Grok
 description: Grok Business and Enterprise members and licenses — add people, assign licenses through roles, and remove them when they leave.
 status: planned
@@ -13,4 +15,3 @@ auth:
   type: api_key
 resources: [app, group]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+id: claude
+version: 0.1.0
+contract: 1
+name: Claude
+description: Claude Enterprise members and groups — invite people, set them as user or managed, manage groups, and remove them when they leave.
+status: beta
+category: ai
+brand:
+  color: "#D97757"   # the Claude symbol's fill, hsl(14.8, 63.1%, 59.6%)
+  # logo.svg: the Claude symbol (commons.wikimedia.org/wiki/File:Claude_AI_symbol.svg), a trademark of Anthropic
+  source: https://www.anthropic.com/press-kit
+auth:
+  type: api_key
+  inject:
+    header: x-api-key
+    prefix: ""
+  key:
+    read: Admin API key from claude.ai → Organization settings → API, created by the primary owner, with read:members and read:rbac_groups
+    manage: Same key with write:members and write:rbac_groups
+hosts: [api.anthropic.com]
+rate_limit:
+  per_minute: 90
+config: {}
+# organization: user | managed. group: member (RBAC groups).
+# No access_levels: "managed" gets its access from the custom roles on its groups, so it
+# can't be ranked against "user". Owners and membership admins are read-only here.
+resources: [organization, group]
+capabilities:
+  list_accounts: true
+  invite: true
+  set_role: [user, managed, member]
+  remove: true
+never: [read_conversations, change_billing, manage_owners]
+offboarding: [remove_from_organization, cancel_invitation]
+runtime: [cloud, runner]

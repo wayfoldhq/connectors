@@ -33,10 +33,59 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
+name = "chatgpt"
+version = "0.0.0"
+dependencies = [
+ "regex-lite",
+ "serde",
+ "serde_json",
+ "wayfold-connector",
+]
+
+[[package]]
+name = "claude"
+version = "0.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "wayfold-connector",
+]
+
+[[package]]
+name = "claude-console"
+version = "0.0.0"
+dependencies = [
+ "regex-lite",
+ "serde",
+ "serde_json",
+ "wayfold-connector",
+]
+
+[[package]]
+name = "cursor"
+version = "0.0.0"
+dependencies = [
+ "regex-lite",
+ "serde",
+ "serde_json",
+ "wayfold-connector",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
+
+[[package]]
+name = "entra-id"
+version = "0.0.0"
+dependencies = [
+ "regex-lite",
+ "serde",
+ "serde_json",
+ "wayfold-connector",
+]
 
 [[package]]
 name = "equivalent"
@@ -181,6 +230,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
 
 [[package]]
+name = "mistral"
+version = "0.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "wayfold-connector",
+]
+
+[[package]]
 name = "neon"
 version = "0.0.0"
 dependencies = [
@@ -197,6 +255,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
 dependencies = [
  "autocfg",
+]
+
+[[package]]
+name = "openai"
+version = "0.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "wayfold-connector",
 ]
 
 [[package]]

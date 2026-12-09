@@ -1,0 +1,5 @@
+# Test connection config and the replayed scenarios (fixtures in test/fixtures/).
+config: {}
+lifecycle:
+  fixture: lifecycle
+  intent: { account: { email: kari@example.com }, resource: { kind: organization, externalId: mistral }, role: member }

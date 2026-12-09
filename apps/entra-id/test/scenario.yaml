@@ -1,0 +1,7 @@
+# Test connection config and the replayed scenarios (fixtures in test/fixtures/).
+config: { tenant_id: 6a1c3f0e-2b7d-4c59-9e81-3f4d5a6b7c8d }
+lifecycle:
+  fixture: lifecycle
+  intent: { account: { email: kari@example.com }, resource: { kind: group, externalId: 22222222-bbbb-4bbb-8bbb-000000000001 }, role: member }
+discovery:
+  fixture: discovery

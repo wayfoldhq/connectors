@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
 # Config-only: the scim block below is the whole implementation.
 id: sentry
+version: 0.1.0
+contract: 1
 name: Sentry
 description: Sentry organization members and teams through Sentry's SCIM API — add people, put them on teams, and remove them when they leave.
 status: beta
@@ -35,4 +37,3 @@ scim:
 never: [read_events, change_org_settings, billing]
 offboarding: [remove_from_org, remove_from_teams]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

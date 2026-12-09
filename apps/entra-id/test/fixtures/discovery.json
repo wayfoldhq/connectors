@@ -1,0 +1,344 @@
+{
+  "source": "synthetic, shaped from Microsoft Graph v1.0 docs (learn.microsoft.com, 2026-10-17). Re-record against a test tenant.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/users?$select=id,mail,userPrincipalName&$top=999"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000001",
+              "mail": "sten@example.com",
+              "userPrincipalName": "sten@example.com"
+            },
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000002",
+              "mail": "ola@example.com",
+              "userPrincipalName": "ola@example.com"
+            },
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000003",
+              "mail": "kari@example.com",
+              "userPrincipalName": "kari@example.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/servicePrincipals?$select=id,appId,displayName,appOwnerOrganizationId,servicePrincipalType,publisherName,verifiedPublisher,homepage,replyUrls,preferredSingleSignOnMode&$top=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "id": "44444444-dddd-4ddd-8ddd-000000000001",
+              "appId": "00000003-0000-0000-c000-000000000000",
+              "displayName": "Microsoft Graph",
+              "appOwnerOrganizationId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a",
+              "servicePrincipalType": "Application",
+              "publisherName": null,
+              "verifiedPublisher": {
+                "displayName": null,
+                "verifiedPublisherId": null
+              },
+              "homepage": null,
+              "replyUrls": [],
+              "preferredSingleSignOnMode": null
+            },
+            {
+              "id": "44444444-dddd-4ddd-8ddd-000000000002",
+              "appId": "aaaaaaaa-0000-4000-8000-000000000002",
+              "displayName": "Internal tool",
+              "appOwnerOrganizationId": "6a1c3f0e-2b7d-4c59-9e81-3f4d5a6b7c8d",
+              "servicePrincipalType": "Application",
+              "publisherName": null,
+              "verifiedPublisher": {
+                "displayName": null,
+                "verifiedPublisherId": null
+              },
+              "homepage": null,
+              "replyUrls": [],
+              "preferredSingleSignOnMode": null
+            },
+            {
+              "id": "44444444-dddd-4ddd-8ddd-000000000003",
+              "appId": "aaaaaaaa-0000-4000-8000-000000000003",
+              "displayName": "Notion",
+              "appOwnerOrganizationId": "9d1e2c3b-4a5f-4e6d-8c7b-1a2b3c4d5e6f",
+              "servicePrincipalType": "Application",
+              "publisherName": "Notion Labs",
+              "verifiedPublisher": {
+                "displayName": "Notion Labs, Inc.",
+                "verifiedPublisherId": "1234567"
+              },
+              "homepage": "https://www.notion.so/",
+              "replyUrls": [
+                "https://www.notion.so/oauth2callback",
+                "https://Notion.so/login"
+              ],
+              "preferredSingleSignOnMode": null
+            },
+            {
+              "id": "44444444-dddd-4ddd-8ddd-000000000004",
+              "appId": "aaaaaaaa-0000-4000-8000-000000000004",
+              "displayName": "Slack",
+              "appOwnerOrganizationId": "9d1e2c3b-4a5f-4e6d-8c7b-1a2b3c4d5e6f",
+              "servicePrincipalType": "Application",
+              "publisherName": null,
+              "verifiedPublisher": {
+                "displayName": null,
+                "verifiedPublisherId": null
+              },
+              "homepage": "https://slack.com",
+              "replyUrls": [
+                "https://example.slack.com/sso/saml"
+              ],
+              "preferredSingleSignOnMode": "saml"
+            }
+          ],
+          "@odata.nextLink": "https://graph.microsoft.com/v1.0/servicePrincipals?$select=id,appId,displayName,appOwnerOrganizationId,servicePrincipalType,publisherName,verifiedPublisher,homepage,replyUrls,preferredSingleSignOnMode&$top=100&$skiptoken=p2"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/servicePrincipals?$select=id,appId,displayName,appOwnerOrganizationId,servicePrincipalType,publisherName,verifiedPublisher,homepage,replyUrls,preferredSingleSignOnMode&$top=100&$skiptoken=p2"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "id": "44444444-dddd-4ddd-8ddd-000000000005",
+              "appId": "aaaaaaaa-0000-4000-8000-000000000005",
+              "displayName": "CloudBackup Pro",
+              "appOwnerOrganizationId": "9d1e2c3b-4a5f-4e6d-8c7b-1a2b3c4d5e6f",
+              "servicePrincipalType": "Application",
+              "publisherName": null,
+              "verifiedPublisher": {
+                "displayName": null,
+                "verifiedPublisherId": null
+              },
+              "homepage": null,
+              "replyUrls": [
+                "http://localhost:8080/cb",
+                "https://app.cloudbackup.example/cb"
+              ],
+              "preferredSingleSignOnMode": null
+            },
+            {
+              "id": "44444444-dddd-4ddd-8ddd-000000000006",
+              "appId": "aaaaaaaa-0000-4000-8000-000000000006",
+              "displayName": "Old survey app",
+              "appOwnerOrganizationId": "9d1e2c3b-4a5f-4e6d-8c7b-1a2b3c4d5e6f",
+              "servicePrincipalType": "Application",
+              "publisherName": null,
+              "verifiedPublisher": {
+                "displayName": null,
+                "verifiedPublisherId": null
+              },
+              "homepage": null,
+              "replyUrls": [],
+              "preferredSingleSignOnMode": null
+            },
+            {
+              "id": "44444444-dddd-4ddd-8ddd-000000000007",
+              "appId": "aaaaaaaa-0000-4000-8000-000000000007",
+              "displayName": "func-identity",
+              "appOwnerOrganizationId": "9d1e2c3b-4a5f-4e6d-8c7b-1a2b3c4d5e6f",
+              "servicePrincipalType": "ManagedIdentity",
+              "publisherName": null,
+              "verifiedPublisher": {
+                "displayName": null,
+                "verifiedPublisherId": null
+              },
+              "homepage": null,
+              "replyUrls": [],
+              "preferredSingleSignOnMode": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/oauth2PermissionGrants"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "clientId": "44444444-dddd-4ddd-8ddd-000000000003",
+              "consentType": "Principal",
+              "principalId": "11111111-aaaa-4aaa-8aaa-000000000003",
+              "resourceId": "44444444-dddd-4ddd-8ddd-000000000001",
+              "scope": "openid User.Read offline_access"
+            },
+            {
+              "clientId": "44444444-dddd-4ddd-8ddd-000000000003",
+              "consentType": "Principal",
+              "principalId": "11111111-aaaa-4aaa-8aaa-000000000002",
+              "resourceId": "44444444-dddd-4ddd-8ddd-000000000001",
+              "scope": "User.Read"
+            },
+            {
+              "clientId": "44444444-dddd-4ddd-8ddd-000000000002",
+              "consentType": "AllPrincipals",
+              "principalId": null,
+              "resourceId": "44444444-dddd-4ddd-8ddd-000000000001",
+              "scope": "User.Read"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/servicePrincipals/44444444-dddd-4ddd-8ddd-000000000003/appRoleAssignments"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": []
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/servicePrincipals/44444444-dddd-4ddd-8ddd-000000000004/appRoleAssignedTo?$top=999"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "principalId": "11111111-aaaa-4aaa-8aaa-000000000001",
+              "principalType": "User",
+              "appRoleId": "00000000-0000-0000-0000-000000000000",
+              "resourceId": "44444444-dddd-4ddd-8ddd-000000000004"
+            },
+            {
+              "principalId": "55555555-eeee-4eee-8eee-000000000001",
+              "principalType": "Group",
+              "appRoleId": "00000000-0000-0000-0000-000000000000",
+              "resourceId": "44444444-dddd-4ddd-8ddd-000000000004"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/servicePrincipals/44444444-dddd-4ddd-8ddd-000000000004/appRoleAssignments"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": []
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/servicePrincipals/44444444-dddd-4ddd-8ddd-000000000005/appRoleAssignments"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "principalId": "44444444-dddd-4ddd-8ddd-000000000005",
+              "principalType": "ServicePrincipal",
+              "appRoleId": "df021288-bdef-4463-88db-98f22de89214",
+              "resourceId": "44444444-dddd-4ddd-8ddd-000000000001"
+            },
+            {
+              "principalId": "44444444-dddd-4ddd-8ddd-000000000005",
+              "principalType": "ServicePrincipal",
+              "appRoleId": "7ab1d382-f21e-4acd-a863-ba3e13f7da61",
+              "resourceId": "44444444-dddd-4ddd-8ddd-000000000001"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/servicePrincipals/44444444-dddd-4ddd-8ddd-000000000001?$select=appRoles"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "appRoles": [
+            {
+              "id": "df021288-bdef-4463-88db-98f22de89214",
+              "value": "User.Read.All"
+            },
+            {
+              "id": "7ab1d382-f21e-4acd-a863-ba3e13f7da61",
+              "value": "Directory.Read.All"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/servicePrincipals/44444444-dddd-4ddd-8ddd-000000000006/appRoleAssignments"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": []
+        }
+      }
+    }
+  ]
+}

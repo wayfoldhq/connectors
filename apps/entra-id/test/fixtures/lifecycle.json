@@ -1,0 +1,376 @@
+{
+  "source": "synthetic, shaped from Microsoft Graph v1.0 docs (learn.microsoft.com, 2026-10-17). Re-record against a test tenant.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/users?$select=id,userPrincipalName,mail,displayName,accountEnabled,userType,externalUserState&$top=999"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000001",
+              "userPrincipalName": "sten@example.com",
+              "mail": "sten@example.com",
+              "displayName": "Sten",
+              "accountEnabled": true,
+              "userType": "Member",
+              "externalUserState": null
+            },
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000002",
+              "userPrincipalName": "ola@example.com",
+              "mail": "ola@example.com",
+              "displayName": "Ola",
+              "accountEnabled": false,
+              "userType": "Member",
+              "externalUserState": null
+            }
+          ],
+          "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$select=id,userPrincipalName,mail,displayName,accountEnabled,userType,externalUserState&$top=999&$skiptoken=page2"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/users?$select=id,userPrincipalName,mail,displayName,accountEnabled,userType,externalUserState&$top=999&$skiptoken=page2"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000003",
+              "userPrincipalName": "kari@example.com",
+              "mail": "kari@example.com",
+              "displayName": "Kari",
+              "accountEnabled": true,
+              "userType": "Member",
+              "externalUserState": null
+            },
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000004",
+              "userPrincipalName": "anna_partner.io#EXT#@example.onmicrosoft.com",
+              "mail": "anna@partner.io",
+              "displayName": "Anna (guest)",
+              "accountEnabled": true,
+              "userType": "Guest",
+              "externalUserState": "PendingAcceptance"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/users?$select=id,userPrincipalName,mail,displayName,accountEnabled,userType,externalUserState&$top=999"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000001",
+              "userPrincipalName": "sten@example.com",
+              "mail": "sten@example.com",
+              "displayName": "Sten",
+              "accountEnabled": true,
+              "userType": "Member",
+              "externalUserState": null
+            },
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000002",
+              "userPrincipalName": "ola@example.com",
+              "mail": "ola@example.com",
+              "displayName": "Ola",
+              "accountEnabled": false,
+              "userType": "Member",
+              "externalUserState": null
+            }
+          ],
+          "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$select=id,userPrincipalName,mail,displayName,accountEnabled,userType,externalUserState&$top=999&$skiptoken=page2"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/users?$select=id,userPrincipalName,mail,displayName,accountEnabled,userType,externalUserState&$top=999&$skiptoken=page2"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000003",
+              "userPrincipalName": "kari@example.com",
+              "mail": "kari@example.com",
+              "displayName": "Kari",
+              "accountEnabled": true,
+              "userType": "Member",
+              "externalUserState": null
+            },
+            {
+              "id": "11111111-aaaa-4aaa-8aaa-000000000004",
+              "userPrincipalName": "anna_partner.io#EXT#@example.onmicrosoft.com",
+              "mail": "anna@partner.io",
+              "displayName": "Anna (guest)",
+              "accountEnabled": true,
+              "userType": "Guest",
+              "externalUserState": "PendingAcceptance"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/groups?$select=id,displayName&$top=999"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "id": "22222222-bbbb-4bbb-8bbb-000000000001",
+              "displayName": "Engineering"
+            },
+            {
+              "id": "22222222-bbbb-4bbb-8bbb-000000000002",
+              "displayName": "All staff"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/groups/22222222-bbbb-4bbb-8bbb-000000000001/members?$select=id,userPrincipalName,mail&$top=999"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "@odata.type": "#microsoft.graph.user",
+              "id": "11111111-aaaa-4aaa-8aaa-000000000001",
+              "userPrincipalName": "sten@example.com",
+              "mail": "sten@example.com"
+            },
+            {
+              "@odata.type": "#microsoft.graph.device",
+              "id": "33333333-cccc-4ccc-8ccc-000000000001"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/groups/22222222-bbbb-4bbb-8bbb-000000000002/members?$select=id,userPrincipalName,mail&$top=999"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "@odata.type": "#microsoft.graph.user",
+              "id": "11111111-aaaa-4aaa-8aaa-000000000001",
+              "userPrincipalName": "sten@example.com",
+              "mail": "sten@example.com"
+            },
+            {
+              "@odata.type": "#microsoft.graph.user",
+              "id": "11111111-aaaa-4aaa-8aaa-000000000003",
+              "userPrincipalName": "kari@example.com",
+              "mail": "kari@example.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/users/kari%40example.com?$select=id,userPrincipalName,mail,displayName,accountEnabled,userType,externalUserState"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "11111111-aaaa-4aaa-8aaa-000000000003",
+          "userPrincipalName": "kari@example.com",
+          "mail": "kari@example.com",
+          "displayName": "Kari",
+          "accountEnabled": true,
+          "userType": "Member",
+          "externalUserState": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/groups/22222222-bbbb-4bbb-8bbb-000000000001?$select=id,displayName,groupTypes,mailEnabled,securityEnabled,onPremisesSyncEnabled,isAssignableToRole"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "22222222-bbbb-4bbb-8bbb-000000000001",
+          "displayName": "Engineering",
+          "groupTypes": [],
+          "mailEnabled": false,
+          "securityEnabled": true,
+          "onPremisesSyncEnabled": null,
+          "isAssignableToRole": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://graph.microsoft.com/v1.0/groups/22222222-bbbb-4bbb-8bbb-000000000001/members/$ref",
+        "body": {
+          "@odata.id": "https://graph.microsoft.com/v1.0/directoryObjects/11111111-aaaa-4aaa-8aaa-000000000003"
+        }
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/groups/22222222-bbbb-4bbb-8bbb-000000000001/members?$select=id,userPrincipalName,mail&$top=999"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "@odata.type": "#microsoft.graph.user",
+              "id": "11111111-aaaa-4aaa-8aaa-000000000001",
+              "userPrincipalName": "sten@example.com",
+              "mail": "sten@example.com"
+            },
+            {
+              "@odata.type": "#microsoft.graph.user",
+              "id": "11111111-aaaa-4aaa-8aaa-000000000003",
+              "userPrincipalName": "kari@example.com",
+              "mail": "kari@example.com"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/users/11111111-aaaa-4aaa-8aaa-000000000003?$select=id,userPrincipalName,mail,displayName,accountEnabled,userType,externalUserState"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "11111111-aaaa-4aaa-8aaa-000000000003",
+          "userPrincipalName": "kari@example.com",
+          "mail": "kari@example.com",
+          "displayName": "Kari",
+          "accountEnabled": true,
+          "userType": "Member",
+          "externalUserState": null
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/groups/22222222-bbbb-4bbb-8bbb-000000000001?$select=id,displayName,groupTypes,mailEnabled,securityEnabled,onPremisesSyncEnabled,isAssignableToRole"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "22222222-bbbb-4bbb-8bbb-000000000001",
+          "displayName": "Engineering",
+          "groupTypes": [],
+          "mailEnabled": false,
+          "securityEnabled": true,
+          "onPremisesSyncEnabled": null,
+          "isAssignableToRole": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "url": "https://graph.microsoft.com/v1.0/groups/22222222-bbbb-4bbb-8bbb-000000000001/members/11111111-aaaa-4aaa-8aaa-000000000003/$ref"
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://graph.microsoft.com/v1.0/groups/22222222-bbbb-4bbb-8bbb-000000000001/members?$select=id,userPrincipalName,mail&$top=999"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "value": [
+            {
+              "@odata.type": "#microsoft.graph.user",
+              "id": "11111111-aaaa-4aaa-8aaa-000000000001",
+              "userPrincipalName": "sten@example.com",
+              "mail": "sten@example.com"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+id: mistral
+version: 0.1.0
+contract: 1
+name: Mistral
+description: Mistral organization members and seats for Le Chat and Mistral Code — invite people, set their role and seats, and remove them when they leave.
+status: beta
+category: ai
+brand:
+  color: "#FA520F"   # unverified; mistral.ai/brand states no hex
+  source: https://mistral.ai/brand
+auth:
+  type: api_key
+  inject:
+    header: x-api-key   # the guide says x-api-key; the generated reference shows Bearer (unconfirmed)
+    prefix: ""
+  key:
+    read: Admin API key from the Mistral Backoffice (backoffice.mistral.ai). Regular API keys don't work.
+    manage: Same Admin API key
+hosts: [api.mistral.ai]
+rate_limit:
+  per_minute: 120
+config: {}
+# organization: membership, role member | billing_manager | organization_admin
+# product: a seat; externalId chat | mistral_code, role "user"
+resources: [organization, product]
+capabilities:
+  list_accounts: true
+  invite: true
+  set_role: [member, billing_manager, organization_admin, user]
+  remove: true
+never: [read_conversations, manage_api_keys, billing]
+offboarding: [remove_from_organization, cancel_invitation]
+runtime: [cloud, runner]

@@ -1,0 +1,189 @@
+{
+  "source": "synthetic, shaped from platform.claude.com/docs/en/api/organization (2026-10-17). Re-record against a test organization.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/users?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "user",
+              "id": "user_01Sten",
+              "email": "sten@acme.example",
+              "name": "Sten",
+              "role": "admin",
+              "added_at": "2026-01-10T09:00:00Z"
+            },
+            {
+              "type": "user",
+              "id": "user_01Ola",
+              "email": "ola@acme.example",
+              "name": "Ola",
+              "role": "developer",
+              "added_at": "2026-01-10T09:00:00Z"
+            },
+            {
+              "type": "user",
+              "id": "user_01Bo",
+              "email": "bo@acme.example",
+              "name": "Bo",
+              "role": "billing",
+              "added_at": "2026-01-10T09:00:00Z"
+            }
+          ],
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/invites?limit=1000&statuses[]=pending"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "invite",
+              "id": "invite_01New",
+              "email": "new.dev@acme.example",
+              "role": "developer",
+              "status": "pending",
+              "invited_at": "2026-10-18T08:00:00Z",
+              "expires_at": "2026-11-08T08:00:00Z"
+            }
+          ],
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/workspaces?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "workspace",
+              "id": "wrkspc_01Backend",
+              "name": "Backend",
+              "created_at": "2026-01-10T09:00:00Z",
+              "archived_at": null,
+              "display_color": "#6C5BB9"
+            },
+            {
+              "type": "workspace",
+              "id": "wrkspc_01Old",
+              "name": "Old prototype",
+              "created_at": "2026-01-10T09:00:00Z",
+              "archived_at": "2026-05-01T00:00:00Z",
+              "display_color": "#6C5BB9"
+            }
+          ],
+          "has_more": true,
+          "last_id": "wrkspc_01Old"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/workspaces?limit=1000&after_id=wrkspc_01Old"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "workspace",
+              "id": "wrkspc_01Data",
+              "name": "Data",
+              "created_at": "2026-01-10T09:00:00Z",
+              "archived_at": null,
+              "display_color": "#6C5BB9"
+            }
+          ],
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/workspaces/wrkspc_01Backend/members?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "workspace_member",
+              "user_id": "user_01Sten",
+              "workspace_id": "wrkspc_01Backend",
+              "workspace_role": "workspace_admin"
+            },
+            {
+              "type": "workspace_member",
+              "user_id": "user_01Ola",
+              "workspace_id": "wrkspc_01Backend",
+              "workspace_role": "workspace_developer"
+            }
+          ],
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.anthropic.com/v1/organizations/workspaces/wrkspc_01Data/members?limit=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "data": [
+            {
+              "type": "workspace_member",
+              "user_id": "user_01Sten",
+              "workspace_id": "wrkspc_01Data",
+              "workspace_role": "workspace_admin"
+            },
+            {
+              "type": "workspace_member",
+              "user_id": "user_01Bo",
+              "workspace_id": "wrkspc_01Data",
+              "workspace_role": "workspace_billing"
+            }
+          ],
+          "has_more": false
+        }
+      }
+    }
+  ]
+}

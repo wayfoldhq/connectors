@@ -2,6 +2,8 @@
 # Planned: listed in the catalog, not usable yet. Access researched (see README);
 # brand color unverified.
 id: figma
+version: 0.0.0
+contract: 1
 name: Figma
 description: Figma organization members, seats and workspaces — add people, set their seat, and remove them when they leave.
 status: planned
@@ -14,4 +16,3 @@ auth:
 hosts: [www.figma.com]
 resources: [app, group]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

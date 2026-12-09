@@ -1,5 +1,7 @@
 # yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
 id: github
+version: 0.1.0
+contract: 1
 name: GitHub
 description: GitHub organization membership, teams and repository access through a GitHub App — invite personal accounts, manage teams, and remove access on offboarding.
 status: beta
@@ -35,4 +37,3 @@ capabilities:
 never: [read_code, delete_repositories, billing]
 offboarding: [remove_from_org]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

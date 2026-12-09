@@ -1,0 +1,442 @@
+{
+  "source": "synthetic, shaped from the OpenAI OpenAPI spec (github.com/openai/openai-openapi, 2026-10-17). Re-record against a test organization.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/users?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "organization.user",
+              "id": "user-sten",
+              "name": "Sten",
+              "email": "sten@example.com",
+              "role": "owner",
+              "added_at": 1760000000
+            },
+            {
+              "object": "organization.user",
+              "id": "user-ola",
+              "name": "Ola",
+              "email": "ola@example.com",
+              "role": "reader",
+              "added_at": 1760000000
+            }
+          ],
+          "first_id": "user-sten",
+          "last_id": "user-ola",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/invites?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "organization.invite",
+              "id": "invite-1",
+              "email": "pending@example.com",
+              "role": "reader",
+              "status": "pending",
+              "created_at": 1760000000,
+              "expires_at": 1760600000,
+              "accepted_at": null
+            },
+            {
+              "object": "organization.invite",
+              "id": "invite-0",
+              "email": "ola@example.com",
+              "role": "reader",
+              "status": "accepted",
+              "created_at": 1750000000,
+              "expires_at": 1750600000,
+              "accepted_at": 1750001000
+            }
+          ],
+          "first_id": "invite-1",
+          "last_id": "invite-0",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/users?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "organization.user",
+              "id": "user-sten",
+              "name": "Sten",
+              "email": "sten@example.com",
+              "role": "owner",
+              "added_at": 1760000000
+            },
+            {
+              "object": "organization.user",
+              "id": "user-ola",
+              "name": "Ola",
+              "email": "ola@example.com",
+              "role": "reader",
+              "added_at": 1760000000
+            }
+          ],
+          "first_id": "user-sten",
+          "last_id": "user-ola",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/invites?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "organization.invite",
+              "id": "invite-1",
+              "email": "pending@example.com",
+              "role": "reader",
+              "status": "pending",
+              "created_at": 1760000000,
+              "expires_at": 1760600000,
+              "accepted_at": null
+            },
+            {
+              "object": "organization.invite",
+              "id": "invite-0",
+              "email": "ola@example.com",
+              "role": "reader",
+              "status": "accepted",
+              "created_at": 1750000000,
+              "expires_at": 1750600000,
+              "accepted_at": 1750001000
+            }
+          ],
+          "first_id": "invite-1",
+          "last_id": "invite-0",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/projects?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "id": "proj_abc",
+              "object": "organization.project",
+              "name": "Backend",
+              "created_at": 1750000000,
+              "archived_at": null,
+              "status": "active"
+            }
+          ],
+          "first_id": "proj_abc",
+          "last_id": "proj_abc",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/projects/proj_abc/users?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "organization.project.user",
+              "id": "user-sten",
+              "name": "Sten",
+              "email": "sten@example.com",
+              "role": "owner",
+              "added_at": 1760000000
+            }
+          ],
+          "first_id": "user-sten",
+          "last_id": "user-sten",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/users?limit=100&emails[]=ola@example.com"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "organization.user",
+              "id": "user-ola",
+              "name": "Ola",
+              "email": "ola@example.com",
+              "role": "reader",
+              "added_at": 1760000000
+            }
+          ],
+          "first_id": "user-ola",
+          "last_id": "user-ola",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/projects/proj_abc/users/user-ola"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": {
+            "message": "No such user",
+            "type": "invalid_request_error"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/organization/projects/proj_abc/users",
+        "body": {
+          "user_id": "user-ola",
+          "role": "member"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "organization.project.user",
+          "id": "user-ola",
+          "name": "Ola",
+          "email": "ola@example.com",
+          "role": "member",
+          "added_at": 1760000000
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/users?limit=100&emails[]=ola@example.com"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "organization.user",
+              "id": "user-ola",
+              "name": "Ola",
+              "email": "ola@example.com",
+              "role": "reader",
+              "added_at": 1760000000
+            }
+          ],
+          "first_id": "user-ola",
+          "last_id": "user-ola",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/projects/proj_abc/users/user-ola"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "organization.project.user",
+          "id": "user-ola",
+          "name": "Ola",
+          "email": "ola@example.com",
+          "role": "member",
+          "added_at": 1760000000
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/users?limit=100&emails[]=ola@example.com"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "organization.user",
+              "id": "user-ola",
+              "name": "Ola",
+              "email": "ola@example.com",
+              "role": "reader",
+              "added_at": 1760000000
+            }
+          ],
+          "first_id": "user-ola",
+          "last_id": "user-ola",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/projects/proj_abc/users/user-ola"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "organization.project.user",
+          "id": "user-ola",
+          "name": "Ola",
+          "email": "ola@example.com",
+          "role": "member",
+          "added_at": 1760000000
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.openai.com/v1/organization/projects/proj_abc/users/user-ola"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "organization.project.user.deleted",
+          "id": "user-ola",
+          "deleted": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/users?limit=100&emails[]=ola@example.com"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "object": "list",
+          "data": [
+            {
+              "object": "organization.user",
+              "id": "user-ola",
+              "name": "Ola",
+              "email": "ola@example.com",
+              "role": "reader",
+              "added_at": 1760000000
+            }
+          ],
+          "first_id": "user-ola",
+          "last_id": "user-ola",
+          "has_more": false
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.openai.com/v1/organization/projects/proj_abc/users/user-ola"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "error": {
+            "message": "No such user",
+            "type": "invalid_request_error"
+          }
+        }
+      }
+    }
+  ]
+}

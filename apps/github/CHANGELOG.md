@@ -1,6 +1,6 @@
-# GitHub connector
+# GitHub
 
-## 0.0.0
+## 0.1.0
 
 - Ported to Rust from the TypeScript connector, with the same fixtures.
 - Organization membership: list members and invitations, invite by username or email, change role, remove, cancel invitations.

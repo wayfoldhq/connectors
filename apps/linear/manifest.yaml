@@ -2,6 +2,8 @@
 # Planned: listed in the catalog, not usable yet. Brand color and API details
 # are unverified; check them before building (see README).
 id: linear
+version: 0.0.0
+contract: 1
 name: Linear
 description: Linear workspace members and teams — invite people, add them to teams, and remove them when they leave.
 status: planned
@@ -13,4 +15,3 @@ auth:
   type: oauth2
 resources: [workspace, team]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

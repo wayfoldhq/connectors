@@ -2,6 +2,8 @@
 # Planned: listed in the catalog, not usable yet. Access researched (see README);
 # brand color unverified.
 id: cohere
+version: 0.0.0
+contract: 1
 name: Cohere
 description: Cohere dashboard team members — invite people, set Owner or User, and remove them when they leave.
 status: planned
@@ -13,4 +15,3 @@ auth:
   type: browser_session
 resources: [team]
 runtime: [cloud, runner]
-contract: wayfold.connector.v1

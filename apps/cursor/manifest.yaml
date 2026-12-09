@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+id: cursor
+version: 0.1.0
+contract: 1
+name: Cursor
+description: Cursor team members — see who has a seat and remove people when they leave.
+status: beta
+category: ai
+brand:
+  color: "#000000"   # unverified; cursor.com/brand states no hex
+  source: https://cursor.com/brand
+auth:
+  type: api_key
+  inject:
+    header: Authorization
+    prefix: "Basic "
+    format: basic      # HTTP Basic: the admin key is the username, password empty
+  key:
+    read: Admin API key from cursor.com/dashboard → API Keys (scope admin:*)
+    manage: Same key, on an Enterprise team (removing members is Enterprise only)
+hosts: [api.cursor.com]
+rate_limit:
+  per_minute: 20       # Cursor's default per team
+config: {}
+resources: [team]
+capabilities:
+  list_accounts: true
+  invite: false        # no invite endpoint; people join through SSO/SCIM or an invite link
+  set_role: []
+  remove: true
+never: [read_code, read_chats, change_billing]
+offboarding: [remove_from_team]
+runtime: [cloud, runner]
