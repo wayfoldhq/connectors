@@ -30,7 +30,7 @@ tasks:
     sources:
       - "**/*.go"
       - go.mod
-      - schema/manifest.v1.json
+      - internal/schema/manifest.v1.json
     generates:
       - bin/wayfold
     cmds:
