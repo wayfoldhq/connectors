@@ -8,7 +8,6 @@
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/github/license/wayfoldhq/connectors?color=1667FD" alt="License"></a>
     <img src="https://img.shields.io/badge/plugins-Rust%20%E2%86%92%20WebAssembly-1667FD" alt="Rust to WebAssembly">
-    <img src="https://img.shields.io/badge/contract-1-1667FD" alt="Contract 1">
   </p>
 
   <p>
