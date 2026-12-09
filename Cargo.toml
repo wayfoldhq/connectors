@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = ["neon/rust"]
+
+# Small plugins: size over speed, one codegen unit, no unwinding.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -2,3 +2,6 @@
 build/
 *.wasm
 .DS_Store
+
+# Rust build output
+target/

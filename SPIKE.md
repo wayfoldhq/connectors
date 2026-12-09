@@ -1,22 +1,26 @@
 # ADR 0024 spike: connector language
 
-Neon, written once in Go and built two ways, against Neon in Rust (not started yet). Same fixtures, same plugin host (`wayfold/host`, Extism Go SDK on wazero).
+Neon, written once in Go (built two ways) and once in Rust. Same fixtures, same plugin host (`wayfold/host`, Extism Go SDK on wazero), same limits.
 
-## Go: done (2026-12-09)
+## Results (2026-12-09)
 
-**Both Go builds pass the lifecycle fixture under the plugin host, and all 20 native tests.**
+**All three builds pass the lifecycle fixture under the plugin host, and the same 22 native tests in each language.**
 
-| | ADR limit | Standard Go 1.27.1 | TinyGo 0.45.0 |
-|---|---|---|---|
-| Empty call, p95 (instance, runtime start, decode) | < 10 ms | 8.9 ms | 3.2 ms |
-| Peak memory per call | < 32 MB | 8.0 MB | 2.5 MB |
-| Module size | < 10 MB | 9.7 MB | 4.1 MB |
-| Works with go-pdk, protobuf, `encoding/json` unchanged | required | yes | yes |
-| Compile once (cached by digest later) | | 1.8 s | 1.1 s |
-| One page of 100 members, p50 | | 16.5 ms | 7.9 ms |
-| 10,000 accounts in 100 pages, p50 | | 1.66 s | 0.79 s |
+| | ADR limit | Standard Go 1.27.1 | TinyGo 0.45.0 | Rust 1.100 |
+|---|---|---|---|---|
+| Empty call, p95 (instance, runtime start, decode) | < 10 ms | 8.8 ms | 2.8 ms | **0.37 ms** |
+| Peak memory per call | < 32 MB | 8.0 MB | 2.5 MB | **2.1 MB** |
+| Module size | < 10 MB | 9.7 MB | 4.1 MB | **0.30 MB** |
+| WASI | | needed, faked | needed, faked | **none** |
+| Compile once (cached by digest later) | | 1.8 s | 1.0 s | 56 ms |
+| One page of 100 members, p50 | | 15.4 ms | 6.9 ms | 1.3 ms |
+| 10,000 accounts in 100 pages, p50 | | 1.54 s | 0.69 s | 0.13 s |
+| Rebuild the plugin after a change | | ~2 s | 15.6 s | 0.7 s |
+| Native tests | | 0.8 s | (same code) | 1.0 s |
+| Connector code, tests not counted | | 781 lines | (same code) | 671 lines |
+| SDK code | | 1,189 lines | (same code) | 1,072 lines |
 
-Measured on an Apple M3 Pro (18 GB), 20 runs, with fixture replay in the same process, so network time is zero. Not yet on the reference machine (open question in the ADR).
+Measured on an Apple M3 Pro (18 GB), 20 runs, with fixture replay in the same process, so network time is zero. Not yet on the reference machine (open question in the ADR). Peak memory includes Extism's own kernel memory, about the same for every plugin.
 
 **Escape tests** (`wayfold/host/plugin/escape_test.go`) pass. A plugin that tries each way out:
 
@@ -30,26 +34,38 @@ Measured on an Apple M3 Pro (18 GB), 20 runs, with fixture replay in the same pr
 | Loop forever | stopped at the deadline |
 | Allocate 1 GiB | stopped at the 64 MiB cap |
 
-### What we learned
+The escape plugin is Go, because files, environment and clock only exist with WASI. A Rust plugin built for `wasm32-unknown-unknown` has no WASI imports at all, and the host runs it with WASI off: a module that asks for WASI then fails to start (`module[wasi_snapshot_preview1] not instantiated`), so those three can't even be attempted.
 
-- **Standard Go only just meets the limits.** Start time and module size are within 10% of the limits, before the connector has grown. TinyGo has 3–4× headroom on all three.
-- **TinyGo 0.44 doesn't work; 0.45 does.** With 0.44 the runtime crashed while starting as a reactor (`_initialize`). 0.45 fixed it, and its more complete `reflect` is enough for protobuf and `encoding/json`. CI has to pin TinyGo ≥ 0.45.0.
-- **The same source builds both ways.** No build tags or changes in Neon or the SDK. Choosing TinyGo later is a CI change, not a rewrite.
-- **The SDK owns the exports.** `go:wasmexport` works in the SDK package with both compilers, so a connector is plain Go: it implements interfaces and calls `sdk.Register` in `init`.
-- **Native tests are fast and use the debugger.** The TypeScript suite was ported to 20 Go tests that run against the same fixtures in 0.4 s with `go test`, without building WebAssembly.
-- **A fresh instance per page moves state into the cursor.** Neon's pending invitations are "invitations whose email isn't a member", which needs every member. The connector reads invitations with the first page and carries the unmatched ones in the cursor. Other connectors will meet the same thing; the SDK has `EncodeCursor`/`DecodeCursor` for it.
-- **The clock is fake.** Anything a connector does with `time.Now()` (expiry, `since`) gets 2022-01-01. The host should pass the time in the call context, or give a real clock on purpose.
-- **Not done yet:** escape attempts aren't written to the audit log; the SDK doesn't retry 429/5xx (the host should, since it sees the response first); `wasm-opt` not tried on either module.
+## What we learned
 
-## Rust: not started
+### Both languages
 
-Next: `neon/rust/` with a Rust SDK (`extism-pdk`, prost), built for `wasm32-unknown-unknown` (no WASI), through the same host with `--wasi=false`, against the same fixtures and limits.
+- **The SDK owns the exports.** A connector implements methods and registers once (`sdk.Register` in Go, `export!` in Rust); it never touches the PDK.
+- **Native tests against the same fixtures** run in about a second in either language, without building WebAssembly. Both SDKs carry their own replay with the same matching rules as the TypeScript one.
+- **A fresh instance per page moves state into the cursor.** Neon's pending invitations are "invitations whose email isn't a member", which needs every member. The connector reads invitations with the first page and carries the unmatched ones in the cursor. Other connectors will meet the same thing; both SDKs have cursor helpers.
+- **Not done yet:** escape attempts aren't written to the audit log; neither SDK retries 429/5xx (the host should, since it sees the response first); `wasm-opt` not tried.
+
+### Go
+
+- **Standard Go only just meets the limits.** Start time and module size are within 10% of the limits, before the connector has grown.
+- **TinyGo 0.44 doesn't work; 0.45 does.** With 0.44 the runtime crashed while starting as a reactor (`_initialize`). 0.45 fixed it, and its more complete `reflect` is enough for protobuf and `encoding/json`. CI would have to pin TinyGo ≥ 0.45.0.
+- **The same Go source builds both ways**, with no build tags.
+- **The plugin's clock is fake** (2022-01-01). Anything a connector does with `time.Now()` gets that date. The host should pass the time in the call context.
+- **One language with the host, runner and CLI:** a connector author already knows the code that runs it.
+
+### Rust
+
+- **An order of magnitude smaller and faster to start:** 0.3 MB and under half a millisecond per instance, against 4–10 MB and 3–9 ms. The instance-per-call design (0004) costs almost nothing.
+- **The strictest sandbox:** no WASI at all, so there is nothing to fake or forget to fake.
+- **Shorter connector code.** `let … else`, `?` and `match` on slices keep early returns short; serde does the JSON shapes. The Neon port compiled on the first try apart from one moved value in a test.
+- **Fastest edit–build loop:** 0.7 s to rebuild the plugin.
+- **Two languages in the project:** connectors and their SDK in Rust, the host, runner, CLI and platform in Go. The conformance suite stays in Go, but contributors run it as `wayfold connector test` without installing Go.
 
 ## Run it
 
 ```sh
-make neon-test      # native Go tests
-make neon-check     # build both ways, replay the lifecycle through the host
+make neon-test      # native tests, Go and Rust
+make neon-check     # build all three, replay the lifecycle through the host
 make neon-bench     # the numbers above
 ```
 
