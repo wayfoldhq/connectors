@@ -23,7 +23,7 @@ config:
     title: Organization ID
     description: Found in the Neon Console under Organization settings, e.g. org-morning-bread-81040908.
     pattern: "^[a-z0-9-]{1,60}$"
-resources: [organization, project]   # project: shared with one email; its only level is collaborator
+resources: [organization, project]   # project: a role on it (viewer, editor, admin), or the older sharing (collaborator)
 # An organization admin, editor (member, in the older model) or viewer
 # reaches every project at that level; a collaborator reaches only projects
 # granted to them. Access can be added per project, never taken away.
