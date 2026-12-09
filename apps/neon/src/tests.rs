@@ -412,7 +412,17 @@ fn sync_lists_members_invitations_and_project_shares() {
                 GrantState::Active
             ),
             row("kari@example.com", "organization", "viewer", GrantState::Pending),
-            // The revoked share of api is left out; web is shared with no one.
+            // Roles granted on api itself. sten's admin access comes with the
+            // organization role, so it isn't a grant of its own.
+            row("new.hire@example.com", "project api", "admin", GrantState::Active),
+            row(
+                "contractor@elsewhere.example",
+                "project api",
+                "editor",
+                GrantState::Active
+            ),
+            // The older sharing: the revoked share is left out, and web is
+            // shared with no one.
             row(
                 "new.hire@example.com",
                 "project api",
@@ -449,7 +459,15 @@ fn project_shares_page_through_every_project() {
         ),
     ];
 
+    // Without per-project roles Neon answers 404 for a project's members.
+    let no_roles = || answer(404, json!({ "code": "", "message": "not found" }));
+
     for n in 1..=25 {
+        interactions.push(expect(
+            "GET",
+            &format!("{PROJECTS}/calm-lake-{n:08}/members?limit=500"),
+            no_roles(),
+        ));
         interactions.push(expect(
             "GET",
             &format!("{PROJECTS}/calm-lake-{n:08}/permissions"),
@@ -468,6 +486,11 @@ fn project_shares_page_through_every_project() {
 
     let share = json!({ "project_permissions": [{ "id": "perm-9", "granted_to_email": "late@example.com", "granted_at": "2026-10-18T09:00:00Z" }] });
 
+    interactions.push(expect(
+        "GET",
+        &format!("{PROJECTS}/calm-lake-00000026/members?limit=500"),
+        no_roles(),
+    ));
     interactions.push(expect(
         "GET",
         &format!("{PROJECTS}/calm-lake-00000026/permissions"),

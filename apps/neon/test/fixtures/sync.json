@@ -1,5 +1,5 @@
 {
-  "source": "synthetic, shaped from the Neon OpenAPI spec v2 (neon.com/api_spec/release/v2.json, 2026-10-17). Sync: everyone in the organization (two members known to Wayfold, one not) and one pending invitation. Re-record against a test org. Projects: api is shared with a member, with someone outside the organization, and once revoked; web with no one.",
+  "source": "synthetic, shaped from the Neon OpenAPI spec v2 (neon.com/api_spec/release/v2.json, 2026-10-17). Sync: everyone in the organization (two members known to Wayfold, one not) and one pending invitation. Re-record against a test org. Projects (per-project roles and the older sharing): on api, the editor new.hire is raised to admin and the viewer contractor to editor; sten reaches it as an organization admin. api is shared with a member, with someone outside the organization, and once revoked; web with no one.",
   "interactions": [
     {
       "request": {
@@ -116,6 +116,54 @@
     {
       "request": {
         "method": "GET",
+        "url": "https://console.neon.tech/api/v2/projects/small-sound-12345678/members?limit=500"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "project_members": [
+            {
+              "member_id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+              "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+              "email": "sten@example.com",
+              "org_role": "admin",
+              "grant_source": "org_admin_override",
+              "org_default_project_permission": "ADMIN",
+              "effective_project_permission": "ADMIN"
+            },
+            {
+              "member_id": "8c2f4e19-6a7b-4d3c-b5e0-1f9a2d7c6e48",
+              "user_id": "3d7a9e52-1c4b-4f86-a2d3-9e0b5c7f1a64",
+              "email": "new.hire@example.com",
+              "org_role": "editor",
+              "grant_source": "explicit",
+              "explicit_project_permission": "ADMIN",
+              "project_role": "admin",
+              "org_default_project_permission": "EDITOR",
+              "effective_project_permission": "ADMIN"
+            },
+            {
+              "member_id": "2b9d7f31-0c4e-4a8b-9f6d-5e1a3c7b9d20",
+              "user_id": "7f3c1a9e-5b2d-4e8f-a6c0-9d1b3e5f7a42",
+              "email": "contractor@elsewhere.example",
+              "org_role": "viewer",
+              "grant_source": "explicit",
+              "explicit_project_permission": "EDITOR",
+              "project_role": "editor",
+              "org_default_project_permission": "VIEWER",
+              "effective_project_permission": "EDITOR"
+            }
+          ],
+          "pagination": {}
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
         "url": "https://console.neon.tech/api/v2/projects/small-sound-12345678/permissions"
       },
       "response": {
@@ -140,6 +188,40 @@
               "granted_to_email": "contractor@elsewhere.example",
               "granted_at": "2026-09-01T08:00:00Z",
               "revoked_at": "2026-10-01T08:00:00Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/projects/quiet-river-87654321/members?limit=500"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "project_members": [
+            {
+              "member_id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+              "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+              "email": "sten@example.com",
+              "org_role": "admin",
+              "grant_source": "org_admin_override",
+              "org_default_project_permission": "ADMIN",
+              "effective_project_permission": "ADMIN"
+            },
+            {
+              "member_id": "8c2f4e19-6a7b-4d3c-b5e0-1f9a2d7c6e48",
+              "user_id": "3d7a9e52-1c4b-4f86-a2d3-9e0b5c7f1a64",
+              "email": "new.hire@example.com",
+              "org_role": "editor",
+              "grant_source": "org_role_default",
+              "org_default_project_permission": "EDITOR",
+              "effective_project_permission": "EDITOR"
             }
           ]
         }

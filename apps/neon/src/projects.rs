@@ -44,8 +44,42 @@ struct Pagination {
     cursor: String,
 }
 
-/// Projects read per call. Each one costs a request for its shares, so a
-/// call makes at most 26.
+/// An organization member's access to one project, from the per-project
+/// roles API.
+#[derive(Deserialize)]
+struct ProjectMember {
+    member_id: String,
+
+    #[serde(default)]
+    email: String,
+
+    #[serde(default)]
+    project_role: Option<String>,
+
+    #[serde(default)]
+    explicit_project_permission: Option<String>,
+
+    /// explicit, org_role_default, org_admin_override or unassigned.
+    #[serde(default)]
+    grant_source: String,
+}
+
+#[derive(Deserialize)]
+struct ProjectMembers {
+    project_members: Vec<ProjectMember>,
+
+    #[serde(default)]
+    pagination: Option<MembersPagination>,
+}
+
+#[derive(Deserialize)]
+struct MembersPagination {
+    #[serde(default)]
+    next: Option<String>,
+}
+
+/// Projects read per call. Each one costs two requests (its members' roles
+/// and its shares), so a call makes at most 51.
 const PROJECTS_PER_PAGE: usize = 25;
 
 /// Where list_grants is. Without `projects` it's in the organization's
@@ -115,6 +149,8 @@ impl Connection<'_> {
                 name: project.name.clone(),
             };
 
+            grants.extend(self.explicit_roles(&resource)?);
+
             let all: Permissions = self.ctx.http.get(&self.permissions_url(&resource), &[])?;
 
             for p in all.project_permissions.iter().filter(|p| p.revoked_at.is_none()) {
@@ -145,6 +181,66 @@ impl Connection<'_> {
             grants,
             next_cursor: encode_cursor(&GrantsCursor { projects: Some(state) })?,
         })
+    }
+
+    /// Roles granted on the project itself to organization members. Access
+    /// that comes with an organization role (grant_source org_role_default
+    /// or org_admin_override) is left out: the manifest's `inherits` says
+    /// which roles reach every project. Neon answers 404 when the
+    /// organization doesn't have per-project roles; then there are none.
+    fn explicit_roles(&self, project: &ResourceRef) -> Result<Vec<Grant>> {
+        let url = self.url(&format!("/projects/{}/members", escape(&project.external_id)));
+        let mut grants = Vec::new();
+        let mut cursor = String::new();
+        let mut seen: Vec<String> = Vec::new();
+
+        loop {
+            let mut query = vec![("limit", "500")];
+
+            if !cursor.is_empty() {
+                query.push(("cursor", cursor.as_str()));
+            }
+
+            let Some(page) = self.ctx.http.find::<ProjectMembers>(&url, &query)? else {
+                return Ok(grants);
+            };
+
+            for m in page.project_members.iter().filter(|m| m.grant_source == "explicit") {
+                let role = m.explicit_project_permission.clone().or_else(|| m.project_role.clone());
+
+                let Some(role) = role else {
+                    continue;
+                };
+
+                grants.push(Grant {
+                    account: Some(AccountRef {
+                        external_id: m.member_id.clone(),
+                        email: m.email.clone(),
+                        handle: String::new(),
+                    }),
+                    resource: Some(project.clone()),
+                    role: role.to_lowercase(),
+                    state: GrantState::Active as i32,
+                    expires_at: None,
+                });
+            }
+
+            let next = page.pagination.and_then(|p| p.next).unwrap_or_default();
+
+            if next.is_empty() {
+                return Ok(grants);
+            }
+
+            if seen.contains(&next) {
+                return Err(Error::new(
+                    Code::Upstream,
+                    "Neon returned the same project members cursor twice",
+                ));
+            }
+
+            seen.push(next.clone());
+            cursor = next;
+        }
     }
 
     /// The project a grant names, by id or by name, in this connection's
