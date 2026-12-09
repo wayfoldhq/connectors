@@ -662,3 +662,52 @@ fn an_unknown_host_is_refused() {
 
     assert_eq!(err.code, Code::PermissionDenied);
 }
+
+#[test]
+fn an_organization_key_warns_once_and_skips_project_roles() {
+    let project = |id: &str| json!({ "id": id, "name": id });
+    let none = || answer(200, json!({ "project_permissions": [] }));
+
+    // As Neon answered an organization API key on 2026-12-10.
+    let user_backed = answer(
+        404,
+        json!({ "request_id": "r1", "code": "", "message": "Project permissions can only be managed by user-backed requests." }),
+    );
+
+    let r = run(vec![
+        get_members("", "", vec![member("m1", "sten@example.com", "admin", json!({}))]),
+        get_invitations(vec![]),
+        expect(
+            "GET",
+            &format!("{PROJECTS}?org_id={ORG}&limit=25"),
+            answer(
+                200,
+                json!({ "projects": [project("steep-pine-57784488"), project("blue-pond-35749335")] }),
+            ),
+        ),
+        expect(
+            "GET",
+            &format!("{PROJECTS}/steep-pine-57784488/members?limit=500"),
+            user_backed,
+        ),
+        expect("GET", &format!("{PROJECTS}/steep-pine-57784488/permissions"), none()),
+        // No members request for the second project.
+        expect("GET", &format!("{PROJECTS}/blue-pond-35749335/permissions"), none()),
+    ]);
+
+    let grants = all_grants(&Neon, &r.ctx).unwrap();
+
+    assert_eq!(grants.len(), 1);
+
+    let warnings: Vec<String> = r
+        .log()
+        .into_iter()
+        .filter(|l| l.level == "warn")
+        .map(|l| l.message)
+        .collect();
+
+    assert_eq!(warnings.len(), 1, "{warnings:?}");
+    assert!(warnings[0].contains("personal API key"));
+
+    r.assert_all_used();
+}

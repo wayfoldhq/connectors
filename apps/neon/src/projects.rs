@@ -98,6 +98,11 @@ pub(crate) struct ProjectsCursor {
 
     #[serde(default)]
     seen: Vec<String>,
+
+    /// The key isn't a person's: Neon shows per-project roles only to a
+    /// personal key, so the rest of the projects aren't asked.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    organization_key: bool,
 }
 
 #[derive(Deserialize)]
@@ -105,6 +110,21 @@ struct Project {
     id: String,
     name: String,
 }
+
+/// Neon's answer to an organization API key asking for per-project roles:
+/// 404, "Project permissions can only be managed by user-backed requests."
+fn needs_user_key(err: &Error) -> bool {
+    let body = err
+        .body
+        .as_ref()
+        .and_then(|b| b.get("message"))
+        .and_then(|m| m.as_str())
+        .unwrap_or_default();
+
+    USER_BACKED.is_match(body) || USER_BACKED.is_match(&err.message)
+}
+
+static USER_BACKED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)user-backed").unwrap());
 
 fn share_grant(project: &ResourceRef, p: &Permission) -> Grant {
     Grant {
@@ -149,7 +169,19 @@ impl Connection<'_> {
                 name: project.name.clone(),
             };
 
-            grants.extend(self.explicit_roles(&resource)?);
+            if !state.organization_key {
+                match self.explicit_roles(&resource)? {
+                    Some(roles) => grants.extend(roles),
+                    None => {
+                        state.organization_key = true;
+
+                        self.ctx.log.warn(
+                            "per-project roles are missing: Neon shows them only to a personal API key, and this is an organization API key. Use a personal API key of an organization admin.",
+                            &[],
+                        );
+                    }
+                }
+            }
 
             let all: Permissions = self.ctx.http.get(&self.permissions_url(&resource), &[])?;
 
@@ -188,7 +220,9 @@ impl Connection<'_> {
     /// or org_admin_override) is left out: the manifest's `inherits` says
     /// which roles reach every project. Neon answers 404 when the
     /// organization doesn't have per-project roles; then there are none.
-    fn explicit_roles(&self, project: &ResourceRef) -> Result<Vec<Grant>> {
+    /// It also answers 404 to an organization API key ("can only be managed
+    /// by user-backed requests"); then this returns None.
+    fn explicit_roles(&self, project: &ResourceRef) -> Result<Option<Vec<Grant>>> {
         let url = self.url(&format!("/projects/{}/members", escape(&project.external_id)));
         let mut grants = Vec::new();
         let mut cursor = String::new();
@@ -201,13 +235,18 @@ impl Connection<'_> {
                 query.push(("cursor", cursor.as_str()));
             }
 
-            let Some(page) = self.ctx.http.find::<ProjectMembers>(&url, &query)? else {
-                self.ctx.log.info(
-                    "no per-project roles (Neon answered 404)",
-                    &[("project_id", &project.external_id)],
-                );
+            let page: ProjectMembers = match self.ctx.http.get(&url, &query) {
+                Ok(page) => page,
+                Err(err) if err.status == Some(404) && needs_user_key(&err) => return Ok(None),
+                Err(err) if err.status == Some(404) => {
+                    self.ctx.log.info(
+                        "no per-project roles (Neon answered 404)",
+                        &[("project_id", &project.external_id)],
+                    );
 
-                return Ok(grants);
+                    return Ok(Some(grants));
+                }
+                Err(err) => return Err(err),
             };
 
             self.log_sources(project, &page.project_members);
@@ -235,7 +274,7 @@ impl Connection<'_> {
             let next = page.pagination.and_then(|p| p.next).unwrap_or_default();
 
             if next.is_empty() {
-                return Ok(grants);
+                return Ok(Some(grants));
             }
 
             if seen.contains(&next) {
