@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+# Planned: listed in the catalog, not usable yet. Access researched (see README);
+# brand color unverified.
+id: grok
+name: Grok
+description: Grok Business and Enterprise members and licenses — add people, assign licenses through roles, and remove them when they leave.
+status: planned
+category: ai
+brand:
+  color: "#000000"
+  source: https://x.ai/legal/brand-guidelines
+auth:
+  type: api_key
+resources: [app, group]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1

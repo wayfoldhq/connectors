@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+# Planned: listed in the catalog, not usable yet. Access researched (see README);
+# brand color unverified.
+id: xai-api
+name: xAI API
+description: xAI API console teams — see members and API keys, and disable a person's keys when they leave.
+status: planned
+category: ai
+brand:
+  color: "#000000"
+  source: https://x.ai/legal/brand-guidelines
+auth:
+  type: api_key
+hosts: [management-api.x.ai]
+resources: [team, api_key]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1

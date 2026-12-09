@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+# Planned: listed in the catalog, not usable yet. Brand color and API details
+# are unverified; check them before building (see README).
+id: dash0
+name: Dash0
+description: Dash0 organization members — invite people, set their role, and remove them when they leave.
+status: planned
+category: observability
+brand:
+  color: "#1E1E2E"
+  source: https://www.dash0.com
+auth:
+  type: api_key
+resources: [organization]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1

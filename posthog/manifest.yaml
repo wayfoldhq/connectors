@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+# Planned: listed in the catalog, not usable yet. Brand color and API details
+# are unverified; check them before building (see README).
+id: posthog
+name: PostHog
+description: PostHog organization members and project access — invite people, set their level, and remove them when they leave.
+status: planned
+category: data
+brand:
+  color: "#F54E00"
+  source: https://posthog.com/handbook/company/brand-assets
+auth:
+  type: api_key
+resources: [organization, project]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1

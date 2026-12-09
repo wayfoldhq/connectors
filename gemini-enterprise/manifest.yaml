@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+# Planned: listed in the catalog, not usable yet. Access researched (see README);
+# brand color unverified.
+id: gemini-enterprise
+name: Gemini Enterprise
+description: Gemini Enterprise licenses — assign and remove licenses for people in your Google Cloud project.
+status: planned
+category: ai
+brand:
+  color: "#4285F4"
+  source: https://about.google/brand-resource-center/
+auth:
+  type: oauth2
+hosts: [discoveryengine.googleapis.com]
+resources: [license]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1

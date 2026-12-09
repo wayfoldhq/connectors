@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+# Planned: listed in the catalog, not usable yet. Access researched (see README);
+# brand color unverified.
+id: perplexity
+name: Perplexity
+description: Perplexity Enterprise members — add people, set Admin or Member, and remove them when they leave.
+status: planned
+category: ai
+brand:
+  color: "#20808D"
+  source: https://www.perplexity.ai/
+auth:
+  type: api_key
+resources: [app, group]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1
