@@ -1,17 +1,45 @@
 # yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
-# Planned: listed in the catalog, not usable yet. Brand color and API details
-# are unverified; check them before building (see README).
 id: posthog
-version: 0.0.0
+version: 0.1.0
 contract: 1
 name: PostHog
-description: PostHog organization members and project access — invite people, set their level, and remove them when they leave.
-status: planned
+description: PostHog organization members, their levels, and their project access — see who is in your organization, as what, and in which projects.
+status: beta
 category: data
 brand:
   color: "#F54E00"
   source: https://posthog.com/handbook/company/brand-assets
 auth:
   type: api_key
+  key:
+    read: Personal API key from PostHog → Settings → Personal API keys, with read access to organization members, organization, project and access control
+    manage: Personal API key of an organization admin
+config:
+  region:
+    title: Cloud region
+    description: us (us.posthog.com, the default) or eu (eu.posthog.com).
+    required: false
+    pattern: "^(us|eu)$"
+  organization_id:
+    title: Organization ID
+    description: Needed when the key sees more than one organization. A UUID, found in PostHog under Settings → Organization.
+    required: false
+    pattern: "^[0-9a-fA-F-]{36}$"
+hosts: [us.posthog.com, eu.posthog.com]
+rate_limit:
+  per_minute: 240   # PostHog allows 480 a minute and 4,800 an hour per key for these endpoints
+# organization: the membership level (owner, admin, member).
+# project: access to a project (admin, member) other than through the
+# organization level, from a member or role rule or the project default.
 resources: [organization, project]
+# Organization owners and admins have admin access to every project; member
+# and role rules don't apply to them.
+inherits:
+  - from: organization
+    roles: [owner, admin]
+    to: project
+capabilities:
+  list_accounts: true
+  invite: false
+  remove: false
 runtime: [cloud, runner]

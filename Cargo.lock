@@ -276,6 +276,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "posthog"
+version = "0.0.0"
+dependencies = [
+ "regex-lite",
+ "serde",
+ "serde_json",
+ "wayfold-connector",
+]
+
+[[package]]
 name = "proc-macro-crate"
 version = "3.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
