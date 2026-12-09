@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+# Any app with a standard SCIM 2.0 endpoint, set up by the admin: the scim
+# block's settings come from the connection. Planned until the host can take
+# the allowed host from the connection (see README).
+id: scim
+name: SCIM app
+description: Any app with a standard SCIM 2.0 endpoint — add people, put them in groups, and remove them when they leave.
+status: planned
+category: identity
+brand:
+  color: "#5B6472"
+  source: https://www.rfc-editor.org/rfc/rfc7644
+auth:
+  type: api_key
+  key:
+    read: The app's SCIM bearer token
+    manage: Same token
+# Empty on purpose: the host is the SCIM endpoint's, from the connection.
+hosts: []
+config:
+  base_url:
+    title: SCIM endpoint
+    description: The base URL of the app's SCIM 2.0 API, e.g. https://example.com/scim/v2.
+    pattern: "^https://[^\\s/?#]+(/[^\\s?#]*)?$"
+  user_lookup:
+    title: Finding users
+    description: "filter if the app supports ?filter=userName eq \"…\", list if it doesn't."
+    required: false
+    pattern: "^(filter|list)$"
+  deprovision:
+    title: When someone leaves
+    description: deactivate (active=false) or delete.
+    required: false
+    pattern: "^(deactivate|delete)$"
+  groups:
+    title: Groups
+    description: true to manage SCIM Groups, false for accounts only.
+    required: false
+    pattern: "^(true|false)$"
+resources: [app, group]
+capabilities:
+  list_accounts: true
+  invite: true
+  set_role: [user, member]
+  remove: true
+scim:
+  base_url: "{base_url}"
+  user_lookup: "{user_lookup}"
+  deprovision: "{deprovision}"
+  groups: "{groups}"
+never: [billing]
+offboarding: [remove_from_org, remove_from_groups]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1

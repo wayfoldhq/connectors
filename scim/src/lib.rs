@@ -21,6 +21,7 @@ use std::collections::BTreeMap;
 use regex_lite::Regex;
 use serde::Deserialize;
 use serde::de::DeserializeOwned;
+use serde_json::Value;
 use wayfold_connector::{
     AccountsPage, Code, Connector, Ctx, Error, Expectation, GrantRequest, GrantResponse, GrantsPage, Http, ResourceRef,
     Result, RevokeRequest, RevokeResponse, VerifyRequest, VerifyResponse, escape,
@@ -137,7 +138,7 @@ pub(crate) struct Connection<'a> {
 
 impl<'a> Connection<'a> {
     fn new(ctx: &'a Ctx) -> Result<Connection<'a>> {
-        let manifest: Manifest = ctx.manifest()?;
+        let manifest: Manifest = from_connection(ctx.manifest()?, ctx)?;
 
         let Some(settings) = manifest.scim else {
             let message = format!("{}'s manifest has no scim block", manifest.id);
@@ -148,6 +149,12 @@ impl<'a> Connection<'a> {
         check_config(ctx, &manifest.config)?;
 
         let base = fill(&settings.base_url, ctx)?.trim_end_matches('/').to_string();
+
+        if !base.starts_with("https://") {
+            let message = format!("{}'s SCIM endpoint must be https, not {base:?}", manifest.name);
+
+            return Err(Error::new(Code::InvalidRequest, message));
+        }
         let accept = format!("{}, application/json", settings.content_type);
         let api = ctx.http.with_headers(&[
             ("accept", accept.as_str()),
@@ -207,6 +214,53 @@ impl<'a> Connection<'a> {
 enum Kind {
     App,
     Group,
+}
+
+/// The manifest with each `scim:` setting whose whole value is `{key}`
+/// replaced by that connection setting: how the generic SCIM app (`scim/`)
+/// leaves its endpoint to the admin. A setting the connection leaves out
+/// takes its default. `true`, `false` and numbers become JSON ones.
+fn from_connection(mut manifest: Value, ctx: &Ctx) -> Result<Manifest> {
+    if let Some(Value::Object(settings)) = manifest.get_mut("scim") {
+        let mut unset = Vec::new();
+
+        for (name, value) in settings.iter_mut() {
+            let Some(key) = value.as_str().and_then(|v| v.strip_prefix('{')?.strip_suffix('}')) else {
+                continue;
+            };
+
+            let Ok(given) = ctx.config(key) else {
+                unset.push(name.clone());
+
+                continue;
+            };
+
+            *value = typed(given);
+        }
+
+        for name in unset {
+            settings.remove(&name);
+        }
+    }
+
+    serde_json::from_value(manifest).map_err(|err| {
+        Error::new(
+            Code::InvalidRequest,
+            format!("the manifest and connection settings don't make a SCIM connection: {err}"),
+        )
+    })
+}
+
+fn typed(given: &str) -> Value {
+    if let Ok(flag) = given.parse::<bool>() {
+        return Value::Bool(flag);
+    }
+
+    if let Ok(number) = given.parse::<u32>() {
+        return Value::from(number);
+    }
+
+    Value::String(given.to_string())
 }
 
 /// Each connection setting the manifest gives a pattern must match it.

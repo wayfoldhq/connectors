@@ -658,3 +658,90 @@ fn group_grants_carry_the_members_email_across_pages() {
     assert!(in_group.iter().all(|g| !g.account.clone().unwrap().email.is_empty()));
     assert!(in_group.iter().all(|g| g.state() == GrantState::Active));
 }
+
+// --- The generic SCIM app: settings from the connection ------------------
+
+/// scim/manifest.yaml's scim block and config, as the host sends them.
+fn generic() -> Value {
+    json!({
+        "id": "scim",
+        "name": "SCIM app",
+        "config": { "base_url": { "pattern": "^https://[^\\s/?#]+(/[^\\s?#]*)?$" } },
+        "scim": {
+            "base_url": "{base_url}",
+            "user_lookup": "{user_lookup}",
+            "deprovision": "{deprovision}",
+            "groups": "{groups}",
+        },
+    })
+}
+
+fn connect(config: &[(&str, &str)]) -> (Ctx, Rc<FakeScim>) {
+    let server = Rc::new(FakeScim::default());
+    let ctx = Ctx::new(Some(call_context(config, Some(generic()))), server.clone(), None);
+
+    (ctx, server)
+}
+
+fn the_app() -> ResourceRef {
+    ResourceRef {
+        kind: "app".into(),
+        external_id: "scim".into(),
+        name: String::new(),
+    }
+}
+
+#[test]
+fn the_generic_app_takes_its_settings_from_the_connection() {
+    let (ctx, server) = connect(&[("base_url", BASE), ("deprovision", "delete"), ("user_lookup", "list")]);
+
+    let granted = grant(&ctx, intent(by_email("kari@example.com"), the_app(), "user"))
+        .unwrap()
+        .grant
+        .unwrap();
+
+    assert_eq!(revoke(&ctx, &granted), Outcome::Applied);
+    assert!(server.users.borrow().is_empty(), "deprovision: delete");
+    assert!(!server.seen.borrow().iter().any(|(m, _, _)| m == "PATCH"));
+}
+
+#[test]
+fn the_generic_app_uses_defaults_for_settings_left_out() {
+    let (ctx, server) = connect(&[("base_url", BASE)]);
+
+    let granted = grant(&ctx, intent(by_email("kari@example.com"), the_app(), "user"))
+        .unwrap()
+        .grant
+        .unwrap();
+
+    revoke(&ctx, &granted);
+
+    assert_eq!(only_user(&server)["active"], false, "deprovision: deactivate");
+}
+
+#[test]
+fn the_generic_app_can_leave_groups_out() {
+    let (ctx, _) = connect(&[("base_url", BASE), ("groups", "false")]);
+
+    let err = grant(&ctx, intent(by_email("kari@example.com"), group("g1"), "member")).unwrap_err();
+
+    assert_eq!(err.code, Code::InvalidRequest);
+}
+
+#[test]
+fn the_generic_app_refuses_an_endpoint_that_isnt_https() {
+    let (ctx, _) = connect(&[("base_url", "http://scim.example.com/v2")]);
+
+    let err = all_accounts(&Scim, &ctx).unwrap_err();
+
+    assert_eq!(err.code, Code::InvalidRequest);
+}
+
+#[test]
+fn the_generic_app_refuses_a_setting_of_the_wrong_kind() {
+    let (ctx, _) = connect(&[("base_url", BASE), ("deprovision", "shred")]);
+
+    let err = all_accounts(&Scim, &ctx).unwrap_err();
+
+    assert_eq!(err.code, Code::InvalidRequest);
+}

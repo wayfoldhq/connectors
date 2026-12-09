@@ -1,6 +1,8 @@
-# SCIM plugin
+# SCIM plugin, and the generic SCIM app
 
-One plugin for every app with a standard SCIM 2.0 endpoint (RFC 7643, RFC 7644). It isn't a connector itself: it has no manifest. A SCIM connector is a folder like [`sentry/`](../sentry/) or [`slack/`](../slack/) with a manifest whose `scim:` block describes the endpoint, plus docs, a logo and fixtures, and no code.
+One plugin for every app with a standard SCIM 2.0 endpoint (RFC 7643, RFC 7644). A SCIM connector is a folder like [`sentry/`](../sentry/) or [`slack/`](../slack/) with a manifest whose `scim:` block describes the endpoint, plus docs, a logo and fixtures, and no code.
+
+This folder is also a connector itself: **SCIM app** ([`manifest.yaml`](manifest.yaml)), for apps Wayfold has no connector for. Its `scim:` settings are `{key}` placeholders, so the admin gives the endpoint and the rest when connecting.
 
 The host sends the connector's manifest with every call (`CallContext.manifest`), and this plugin reads its `scim:` block, `id`, `name` and `config` patterns from it. When connectors are published, each SCIM connector's artifact carries a copy of this plugin, so the host runs it like any other.
 
@@ -34,3 +36,15 @@ Listing runs one SCIM page per plugin call. The grants cursor carries the users 
 cargo test -p scim             # a fake SCIM server, and Sentry's and Slack's fixtures
 task check C=sentry            # through the host, with the real manifest
 ```
+
+## The generic SCIM app
+
+A `scim:` setting whose whole value is `{key}` takes that connection setting: `"{base_url}"`, `"{user_lookup}"`, `"{groups}"`. `true`, `false` and numbers become JSON ones; a setting the connection leaves out takes its default. Placeholders inside a value (`…/organizations/{organization_slug}/…`) are filled escaped, as before.
+
+It's `status: planned`, and `task check` skips it, because the host can't run it safely yet:
+
+1. **Allowed hosts come from the manifest**, and this one's are empty. For this connector, the host should allow the endpoint's own host (https only, taken from `base_url`, never typed separately).
+2. **Egress must refuse internal addresses** (private, loopback, link-local), checked after DNS resolution. Otherwise an admin-entered endpoint reaches services inside our cloud, or inside a customer's network on their runner.
+3. **Connecting reads the users first**, as a test, before Wayfold changes anything.
+
+The logo is a placeholder.

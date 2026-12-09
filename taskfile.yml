@@ -59,6 +59,7 @@ tasks:
       - for:
           var: CONNECTORS
         cmd: |
+          if grep -q '^status: planned' {{.ITEM}}/manifest.yaml; then echo "{{.ITEM}} is planned; skipped"; exit 0; fi
           plugin={{.ITEM}}
           [ -f {{.ITEM}}/Cargo.toml ] || plugin=scim
           {{.WAYFOLD}} connector test {{.ITEM}} --wasm {{.WASM}}/$plugin.wasm --wasi=false
