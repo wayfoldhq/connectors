@@ -11,7 +11,7 @@
 version: "3"
 
 vars:
-  WAYFOLD: ../wayfold/host/bin/wayfold
+  WAYFOLD: ../wayfold/bin/wayfold
   WASM: target/wasm32-unknown-unknown/release
 
   # Every connector in apps/.
@@ -26,10 +26,11 @@ tasks:
 
   wayfold:
     desc: Build the wayfold binary from the sibling checkout
-    dir: ../wayfold/host
+    dir: ../wayfold
     sources:
       - "**/*.go"
       - go.mod
+      - schema/manifest.v1.json
     generates:
       - bin/wayfold
     cmds:
