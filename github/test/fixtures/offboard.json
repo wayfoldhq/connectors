@@ -1,0 +1,55 @@
+{
+  "source": "synthetic, shaped from docs.github.com/en/rest (2022-11-28). Re-record against a test organization with the staging App installed.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/memberships/new-hire"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "url": "https://api.github.com/orgs/acme-inc/memberships/new-hire",
+          "state": "active",
+          "role": "member",
+          "user": {
+            "login": "new-hire",
+            "id": 7007,
+            "node_id": "U_7007",
+            "type": "User",
+            "site_admin": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.github.com/orgs/acme-inc/memberships/new-hire"
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/memberships/new-hire"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest",
+          "status": "404"
+        }
+      }
+    }
+  ]
+}

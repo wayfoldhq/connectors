@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+id: github
+name: GitHub
+description: GitHub organization membership, teams and repository access through a GitHub App — invite personal accounts, manage teams, and remove access on offboarding.
+status: beta
+category: code
+brand:
+  color: "#181717"
+  source: https://github.com/logos
+auth:
+  # Installed on the organization; the platform mints a one-hour installation
+  # token per call. No person's key, so offboarding anyone can't break it.
+  type: app_install
+hosts: [api.github.com]
+rate_limit:
+  per_minute: 300   # GitHub's secondary limit is 900 points/min for REST; leave headroom
+config:
+  organization:
+    title: Organization
+    description: The organization's login, as in github.com/<organization>. Set when the GitHub App is installed.
+    pattern: "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+  installation_id:
+    title: Installation ID
+    description: Set by Wayfold when the GitHub App is installed.
+    pattern: "^[0-9]{1,20}$"
+resources: [organization, team, repository]   # team and repository by slug and name
+capabilities:
+  list_accounts: true
+  invite: true
+  # organization: admin, member. team: maintainer, member. repository: read, triage, write, maintain, admin.
+  set_role: [admin, member, maintainer, maintain, write, triage, read]
+  access_levels: [admin, maintain, maintainer, write, triage, member, read]   # most access first
+  remove: true
+  usage: false
+never: [read_code, delete_repositories, billing]
+offboarding: [remove_from_org]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1

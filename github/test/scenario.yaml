@@ -1,0 +1,5 @@
+# Test connection config and the replayed scenarios (fixtures in test/fixtures/).
+config: { organization: acme-inc, installation_id: "12345678" }
+lifecycle:
+  fixture: lifecycle
+  intent: { account: { handle: kari-dev }, resource: { kind: organization, externalId: acme-inc }, role: member }

@@ -1,0 +1,353 @@
+{
+  "source": "synthetic, shaped from docs.github.com/en/rest (2022-11-28). Re-record against a test organization with the staging App installed.",
+  "interactions": [
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.github.com/graphql"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "data": {
+            "organization": {
+              "samlIdentityProvider": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.github.com/graphql"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "data": {
+            "organization": {
+              "membersWithRole": {
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                },
+                "nodes": [
+                  {
+                    "login": "sten-acme",
+                    "organizationVerifiedDomainEmails": [
+                      "sten@acme.example"
+                    ]
+                  },
+                  {
+                    "login": "ola-codes",
+                    "organizationVerifiedDomainEmails": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/members?per_page=100&page=1"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": [
+          {
+            "login": "sten-acme",
+            "id": 1001,
+            "node_id": "U_1001",
+            "type": "User",
+            "site_admin": false
+          },
+          {
+            "login": "ola-codes",
+            "id": 1002,
+            "node_id": "U_1002",
+            "type": "User",
+            "site_admin": false
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/invitations?per_page=100&page=1"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": []
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.github.com/graphql"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "data": {
+            "organization": {
+              "samlIdentityProvider": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://api.github.com/graphql"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "data": {
+            "organization": {
+              "membersWithRole": {
+                "pageInfo": {
+                  "hasNextPage": false,
+                  "endCursor": null
+                },
+                "nodes": [
+                  {
+                    "login": "sten-acme",
+                    "organizationVerifiedDomainEmails": [
+                      "sten@acme.example"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/members?role=admin&per_page=100&page=1"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": [
+          {
+            "login": "sten-acme",
+            "id": 1001,
+            "node_id": "U_1001",
+            "type": "User",
+            "site_admin": false
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/members?role=member&per_page=100&page=1"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": [
+          {
+            "login": "ola-codes",
+            "id": 1002,
+            "node_id": "U_1002",
+            "type": "User",
+            "site_admin": false
+          }
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/invitations?per_page=100&page=1"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": []
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/teams?per_page=100&page=1"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": []
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/memberships/kari-dev"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest",
+          "status": "404"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "url": "https://api.github.com/orgs/acme-inc/memberships/kari-dev",
+        "body": {
+          "role": "member"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "url": "https://api.github.com/orgs/acme-inc/memberships/kari-dev",
+          "state": "pending",
+          "role": "member",
+          "organization_url": "https://api.github.com/orgs/acme-inc",
+          "organization": {
+            "login": "acme-inc",
+            "id": 9001
+          },
+          "user": {
+            "login": "kari-dev",
+            "id": 5551,
+            "node_id": "U_5551",
+            "type": "User",
+            "site_admin": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/memberships/kari-dev"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "url": "https://api.github.com/orgs/acme-inc/memberships/kari-dev",
+          "state": "pending",
+          "role": "member",
+          "organization_url": "https://api.github.com/orgs/acme-inc",
+          "organization": {
+            "login": "acme-inc",
+            "id": 9001
+          },
+          "user": {
+            "login": "kari-dev",
+            "id": 5551,
+            "node_id": "U_5551",
+            "type": "User",
+            "site_admin": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/memberships/kari-dev"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "url": "https://api.github.com/orgs/acme-inc/memberships/kari-dev",
+          "state": "pending",
+          "role": "member",
+          "organization_url": "https://api.github.com/orgs/acme-inc",
+          "organization": {
+            "login": "acme-inc",
+            "id": 9001
+          },
+          "user": {
+            "login": "kari-dev",
+            "id": 5551,
+            "node_id": "U_5551",
+            "type": "User",
+            "site_admin": false
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "url": "https://api.github.com/orgs/acme-inc/memberships/kari-dev"
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.github.com/orgs/acme-inc/memberships/kari-dev"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json; charset=utf-8"
+        },
+        "body": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest",
+          "status": "404"
+        }
+      }
+    }
+  ]
+}

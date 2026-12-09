@@ -1,7 +1,9 @@
 # Compiled plugins
-build/
 *.wasm
 .DS_Store
 
 # Rust build output
 target/
+
+# Task's cache
+.task/

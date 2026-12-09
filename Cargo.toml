@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["neon"]
+members = ["neon", "github"]
 
 # Small plugins: size over speed, one codegen unit, no unwinding.
 [profile.release]
