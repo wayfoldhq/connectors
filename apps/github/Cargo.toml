@@ -1,5 +1,5 @@
 [package]
-name = "neon"
+name = "github"
 version = "0.0.0"
 edition = "2024"
 license = "Apache-2.0"
@@ -8,8 +8,8 @@ license = "Apache-2.0"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-# During the spike, the SDK comes from the sibling wayfold checkout (ADR 0024).
-wayfold-connector = { path = "../../wayfold/sdk/rust" }
+# The SDK comes from the sibling wayfold checkout until it's published (ADR 0024).
+wayfold-connector = { path = "../../../wayfold/sdk/rust" }
 regex-lite = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

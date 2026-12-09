@@ -5,19 +5,18 @@
 #   task check C=github  # one connector
 #
 # Connectors are Rust, built for wasm32-unknown-unknown (no WASI) and run by
-# the plugin host in ../wayfold. A connector folder with a Cargo.toml has its
-# own plugin; one without (a manifest with a scim: block) runs on the shared
-# SCIM plugin in scim/.
+# the plugin host in ../wayfold. Each connector is a folder in apps/. One
+# with a Cargo.toml has its own plugin; one without (a manifest with a scim:
+# block) runs on the shared SCIM plugin in apps/scim/.
 version: "3"
 
 vars:
   WAYFOLD: ../wayfold/host/bin/wayfold
   WASM: target/wasm32-unknown-unknown/release
 
-  # Every folder with a manifest.yaml, or only C.
+  # Every connector in apps/.
   ALL:
-    sh: ls -d */manifest.yaml | xargs -n1 dirname | tr '\n' ' '
-  CONNECTORS: "{{.C | default .ALL}}"
+    sh: ls -d apps/*/manifest.yaml | xargs -n1 dirname | xargs -n1 basename | tr '\n' ' '
 
 tasks:
   default:
@@ -55,14 +54,17 @@ tasks:
   check:
     desc: Each plugin through the host, replaying its lifecycle fixture
     deps: [wayfold, build]
+    vars:
+      # Here, not at the top: only a task's own vars see C from the command line.
+      CONNECTORS: "{{.C | default .ALL}}"
     cmds:
       - for:
           var: CONNECTORS
         cmd: |
-          if grep -q '^status: planned' {{.ITEM}}/manifest.yaml; then echo "{{.ITEM}} is planned; skipped"; exit 0; fi
+          if grep -q '^status: planned' apps/{{.ITEM}}/manifest.yaml; then echo "{{.ITEM}} is planned; skipped"; exit 0; fi
           plugin={{.ITEM}}
-          [ -f {{.ITEM}}/Cargo.toml ] || plugin=scim
-          {{.WAYFOLD}} connector test {{.ITEM}} --wasm {{.WASM}}/$plugin.wasm --wasi=false
+          [ -f apps/{{.ITEM}}/Cargo.toml ] || plugin=scim
+          {{.WAYFOLD}} connector test apps/{{.ITEM}} --wasm {{.WASM}}/$plugin.wasm --wasi=false
 
   bench:
     desc: Start time, memory and a 10,000-account listing (Neon's synthetic fixture)
@@ -72,16 +74,16 @@ tasks:
         vars:
           C: neon
       - cargo run -q -p neon --example benchfixture -- target/bench-10k.json
-      - "{{.WAYFOLD}} connector bench neon --wasm {{.WASM}}/neon.wasm --wasi=false --fixture target/bench-10k.json --runs 20"
+      - "{{.WAYFOLD}} connector bench apps/neon --wasm {{.WASM}}/neon.wasm --wasi=false --fixture target/bench-10k.json --runs 20"
 
   catalog:
-    desc: Write CONNECTORS.md from the manifests
+    desc: Write apps/README.md, the catalog, from the manifests
     deps: [wayfold]
     cmds:
       - "{{.WAYFOLD}} connector catalog ."
 
   catalog:check:
-    desc: Fail if CONNECTORS.md is stale
+    desc: Fail if apps/README.md is stale
     deps: [wayfold]
     cmds:
       - "{{.WAYFOLD}} connector catalog . --check"
