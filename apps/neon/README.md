@@ -2,7 +2,7 @@
 
 For contributors. User-facing docs live in [docs/](docs/).
 
-Manages **organization membership** in [Neon](https://neon.com): list members and pending invitations, invite, change role, remove. **Project shares**: list who each project is shared with, share, unshare. Postgres roles are not covered.
+Manages **organization membership** in [Neon](https://neon.com): list members and pending invitations, invite, change role, remove. **Project access**: list per-project roles and who each project is shared with; share and unshare. Postgres roles are not covered.
 
 API reference: `https://neon.com/api_spec/release/v2.json` (base URL `https://console.neon.tech/api/v2`). Verified against the spec on 2026-10-17.
 
