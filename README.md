@@ -1,8 +1,11 @@
 <div align="center">
   <a href="https://wayfold.dev">
-    <img src=".github/assets/wayfold.svg" alt="Wayfold" width="72" height="72">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset=".github/assets/wayfold-logo-white.svg">
+      <img src=".github/assets/wayfold-logo.svg" alt="Wayfold" height="48">
+    </picture>
   </a>
-  <h1>Wayfold connectors</h1>
+  <h1>Connectors</h1>
   <p><strong>Every app Wayfold manages access in, each one a small sandboxed plugin.</strong></p>
 
   <p>
