@@ -1,0 +1,297 @@
+{
+  "source": "synthetic, shaped from docs.sentry.io/api/scim (2026-10-17). Re-record against a test organization.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://sentry.io/api/0/organizations/acme/scim/v2/Users?startIndex=1&count=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+          ],
+          "totalResults": 1,
+          "itemsPerPage": 1,
+          "startIndex": 1,
+          "Resources": [
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "101",
+              "userName": "sten@example.com",
+              "emails": [
+                {
+                  "primary": true,
+                  "value": "sten@example.com",
+                  "type": "work"
+                }
+              ],
+              "name": {
+                "familyName": "N/A",
+                "givenName": "N/A"
+              },
+              "active": true,
+              "meta": {
+                "resourceType": "User"
+              },
+              "sentryOrgRole": "member"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://sentry.io/api/0/organizations/acme/scim/v2/Users?startIndex=1&count=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+          ],
+          "totalResults": 1,
+          "itemsPerPage": 1,
+          "startIndex": 1,
+          "Resources": [
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "101",
+              "userName": "sten@example.com",
+              "emails": [
+                {
+                  "primary": true,
+                  "value": "sten@example.com",
+                  "type": "work"
+                }
+              ],
+              "name": {
+                "familyName": "N/A",
+                "givenName": "N/A"
+              },
+              "active": true,
+              "meta": {
+                "resourceType": "User"
+              },
+              "sentryOrgRole": "member"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://sentry.io/api/0/organizations/acme/scim/v2/Groups?startIndex=1&count=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+          ],
+          "totalResults": 1,
+          "itemsPerPage": 1,
+          "startIndex": 1,
+          "Resources": [
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:Group"
+              ],
+              "id": "23",
+              "displayName": "backend",
+              "members": [
+                {
+                  "value": "101",
+                  "display": "sten@example.com"
+                }
+              ],
+              "meta": {
+                "resourceType": "Group"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://sentry.io/api/0/organizations/acme/scim/v2/Users?filter=userName eq \"kari@example.com\""
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+          ],
+          "totalResults": 0,
+          "itemsPerPage": 0,
+          "startIndex": 1,
+          "Resources": []
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://sentry.io/api/0/organizations/acme/scim/v2/Users",
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "userName": "kari@example.com",
+          "emails": [
+            {
+              "value": "kari@example.com",
+              "primary": true,
+              "type": "work"
+            }
+          ],
+          "active": true
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "id": "102",
+          "userName": "kari@example.com",
+          "emails": [
+            {
+              "primary": true,
+              "value": "kari@example.com",
+              "type": "work"
+            }
+          ],
+          "name": {
+            "familyName": "N/A",
+            "givenName": "N/A"
+          },
+          "active": true,
+          "meta": {
+            "resourceType": "User"
+          },
+          "sentryOrgRole": "member"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://sentry.io/api/0/organizations/acme/scim/v2/Users/102"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "id": "102",
+          "userName": "kari@example.com",
+          "emails": [
+            {
+              "primary": true,
+              "value": "kari@example.com",
+              "type": "work"
+            }
+          ],
+          "name": {
+            "familyName": "N/A",
+            "givenName": "N/A"
+          },
+          "active": true,
+          "meta": {
+            "resourceType": "User"
+          },
+          "sentryOrgRole": "member"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://sentry.io/api/0/organizations/acme/scim/v2/Users/102"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "id": "102",
+          "userName": "kari@example.com",
+          "emails": [
+            {
+              "primary": true,
+              "value": "kari@example.com",
+              "type": "work"
+            }
+          ],
+          "name": {
+            "familyName": "N/A",
+            "givenName": "N/A"
+          },
+          "active": true,
+          "meta": {
+            "resourceType": "User"
+          },
+          "sentryOrgRole": "member"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "url": "https://sentry.io/api/0/organizations/acme/scim/v2/Users/102"
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://sentry.io/api/0/organizations/acme/scim/v2/Users/102"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "detail": "The requested resource does not exist"
+        }
+      }
+    }
+  ]
+}

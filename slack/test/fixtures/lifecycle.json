@@ -1,0 +1,495 @@
+{
+  "source": "synthetic, shaped from docs.slack.dev/reference/scim-api (2026-10-17). Re-record against a test workspace.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Users?startIndex=1&count=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+          ],
+          "totalResults": 3,
+          "itemsPerPage": 3,
+          "startIndex": 1,
+          "Resources": [
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "W0101STEN",
+              "userName": "sten",
+              "displayName": "sten",
+              "emails": [
+                {
+                  "value": "sten@example.com",
+                  "primary": true
+                }
+              ],
+              "active": true
+            },
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "W0102KARI",
+              "userName": "kari",
+              "displayName": "kari",
+              "emails": [
+                {
+                  "value": "kari@example.com",
+                  "primary": true
+                }
+              ],
+              "active": true
+            },
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "W0103OLA",
+              "userName": "ola",
+              "displayName": "ola",
+              "emails": [
+                {
+                  "value": "ola@example.com",
+                  "primary": true
+                }
+              ],
+              "active": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Users?startIndex=1&count=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+          ],
+          "totalResults": 3,
+          "itemsPerPage": 3,
+          "startIndex": 1,
+          "Resources": [
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "W0101STEN",
+              "userName": "sten",
+              "displayName": "sten",
+              "emails": [
+                {
+                  "value": "sten@example.com",
+                  "primary": true
+                }
+              ],
+              "active": true
+            },
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "W0102KARI",
+              "userName": "kari",
+              "displayName": "kari",
+              "emails": [
+                {
+                  "value": "kari@example.com",
+                  "primary": true
+                }
+              ],
+              "active": true
+            },
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "W0103OLA",
+              "userName": "ola",
+              "displayName": "ola",
+              "emails": [
+                {
+                  "value": "ola@example.com",
+                  "primary": true
+                }
+              ],
+              "active": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Groups?startIndex=1&count=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+          ],
+          "totalResults": 1,
+          "itemsPerPage": 1,
+          "startIndex": 1,
+          "Resources": [
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:Group"
+              ],
+              "id": "S0614TZR7",
+              "displayName": "backend",
+              "members": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Groups/S0614TZR7"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:Group"
+          ],
+          "id": "S0614TZR7",
+          "displayName": "backend",
+          "members": [
+            {
+              "value": "W0101STEN",
+              "display": "W0101STEN"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Users?startIndex=1&count=1000"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:api:messages:2.0:ListResponse"
+          ],
+          "totalResults": 3,
+          "itemsPerPage": 3,
+          "startIndex": 1,
+          "Resources": [
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "W0101STEN",
+              "userName": "sten",
+              "displayName": "sten",
+              "emails": [
+                {
+                  "value": "sten@example.com",
+                  "primary": true
+                }
+              ],
+              "active": true
+            },
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "W0102KARI",
+              "userName": "kari",
+              "displayName": "kari",
+              "emails": [
+                {
+                  "value": "kari@example.com",
+                  "primary": true
+                }
+              ],
+              "active": true
+            },
+            {
+              "schemas": [
+                "urn:ietf:params:scim:schemas:core:2.0:User"
+              ],
+              "id": "W0103OLA",
+              "userName": "ola",
+              "displayName": "ola",
+              "emails": [
+                {
+                  "value": "ola@example.com",
+                  "primary": true
+                }
+              ],
+              "active": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Groups/S0614TZR7"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:Group"
+          ],
+          "id": "S0614TZR7",
+          "displayName": "backend",
+          "members": [
+            {
+              "value": "W0101STEN",
+              "display": "W0101STEN"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "url": "https://api.slack.com/scim/v2/Groups/S0614TZR7",
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+          ],
+          "Operations": [
+            {
+              "op": "add",
+              "path": "members",
+              "value": [
+                {
+                  "value": "W0102KARI"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Users/W0102KARI"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "id": "W0102KARI",
+          "userName": "kari",
+          "displayName": "kari",
+          "emails": [
+            {
+              "value": "kari@example.com",
+              "primary": true
+            }
+          ],
+          "active": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Groups/S0614TZR7"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:Group"
+          ],
+          "id": "S0614TZR7",
+          "displayName": "backend",
+          "members": [
+            {
+              "value": "W0101STEN",
+              "display": "W0101STEN"
+            },
+            {
+              "value": "W0102KARI",
+              "display": "W0102KARI"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Users/W0102KARI"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "id": "W0102KARI",
+          "userName": "kari",
+          "displayName": "kari",
+          "emails": [
+            {
+              "value": "kari@example.com",
+              "primary": true
+            }
+          ],
+          "active": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Groups/S0614TZR7"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:Group"
+          ],
+          "id": "S0614TZR7",
+          "displayName": "backend",
+          "members": [
+            {
+              "value": "W0101STEN",
+              "display": "W0101STEN"
+            },
+            {
+              "value": "W0102KARI",
+              "display": "W0102KARI"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "url": "https://api.slack.com/scim/v2/Groups/S0614TZR7",
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:api:messages:2.0:PatchOp"
+          ],
+          "Operations": [
+            {
+              "op": "remove",
+              "path": "members[value eq \"W0102KARI\"]"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 204
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Users/W0102KARI"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:User"
+          ],
+          "id": "W0102KARI",
+          "userName": "kari",
+          "displayName": "kari",
+          "emails": [
+            {
+              "value": "kari@example.com",
+              "primary": true
+            }
+          ],
+          "active": true
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://api.slack.com/scim/v2/Groups/S0614TZR7"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "schemas": [
+            "urn:ietf:params:scim:schemas:core:2.0:Group"
+          ],
+          "id": "S0614TZR7",
+          "displayName": "backend",
+          "members": [
+            {
+              "value": "W0101STEN",
+              "display": "W0101STEN"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

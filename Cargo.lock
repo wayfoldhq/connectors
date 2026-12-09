@@ -295,6 +295,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "scim"
+version = "0.0.0"
+dependencies = [
+ "regex-lite",
+ "serde",
+ "serde_json",
+ "wayfold-connector",
+]
+
+[[package]]
 name = "serde"
 version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"

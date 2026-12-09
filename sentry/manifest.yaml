@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+# Config-only: the scim block below is the whole implementation.
+id: sentry
+name: Sentry
+description: Sentry organization members and teams through Sentry's SCIM API — add people, put them on teams, and remove them when they leave.
+status: beta
+category: observability
+brand:
+  color: "#362D59"
+  source: https://sentry.io/branding/
+auth:
+  type: api_key
+  key:
+    read: SCIM token from Settings → Auth (shown after you enable SCIM)
+    manage: Same token
+hosts: [sentry.io]
+config:
+  organization_slug:
+    title: Organization slug
+    description: The part after sentry.io/organizations/ in your Sentry URL, e.g. acme.
+    pattern: "^[a-z0-9][a-z0-9_-]{0,49}$"
+resources: [app, group]
+capabilities:
+  list_accounts: true
+  invite: true
+  set_role: [user, member]
+  remove: true
+scim:
+  base_url: https://sentry.io/api/0/organizations/{organization_slug}/scim/v2
+  user_filter: 'userName eq "{email}"'
+  group_members_in_list: true
+  deprovision: delete          # Sentry removes the member either way; there is no deactivated state
+  page_size: 100               # Sentry's maximum
+  content_type: application/json
+never: [read_events, change_org_settings, billing]
+offboarding: [remove_from_org, remove_from_teams]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1

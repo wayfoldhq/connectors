@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+# Config-only: the scim block below is the whole implementation.
+id: slack
+name: Slack
+description: Slack accounts and user groups through Slack's SCIM API — add people, put them in user groups, and deactivate them when they leave.
+status: beta
+category: collaboration
+brand:
+  color: "#4A154B"
+  source: https://slack.com/media-kit
+auth:
+  type: api_key
+  key:
+    read: OAuth token with the admin scope, from a Slack app installed by an Owner or Admin (an Org Owner on Enterprise)
+    manage: Same token. It can only change people with the same or lower permissions as whoever installed the app.
+hosts: [api.slack.com]
+rate_limit:
+  per_minute: 300   # Slack publishes no number; 429 + Retry-After is honoured
+config: {}
+resources: [app, group]
+capabilities:
+  list_accounts: true
+  invite: true
+  set_role: [user, member]
+  remove: true
+scim:
+  base_url: https://api.slack.com/scim/v2
+  user_lookup: list            # SCIM v2 at Slack has no filter
+  group_members_in_list: false # fetch each user group for its members
+  deprovision: deactivate      # Slack never deletes users; DELETE also deactivates
+  page_size: 1000
+  content_type: application/json
+never: [read_messages, change_owners_or_admins, delete_users]
+offboarding: [deactivate_account, remove_from_user_groups]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1

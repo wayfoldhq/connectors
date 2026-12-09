@@ -1,0 +1,4 @@
+config: {}
+lifecycle:
+  fixture: lifecycle
+  intent: { account: { email: kari@example.com }, resource: { kind: group, externalId: S0614TZR7 }, role: member }
