@@ -1,17 +1,31 @@
 # yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
-# Planned: listed in the catalog, not usable yet. Brand color and API details
-# are unverified; check them before building (see README).
 id: linear
-version: 0.0.0
+version: 0.1.0
 contract: 1
 name: Linear
-description: Linear workspace members and teams — invite people, add them to teams, and remove them when they leave.
-status: planned
+description: Linear workspace members, their roles, and their teams — see who is in your workspace, as what, and in which teams.
+status: beta
 category: collaboration
 brand:
   color: "#5E6AD2"
   source: https://linear.app/brand
 auth:
-  type: oauth2
+  type: api_key
+  # A personal API key goes in Authorization as is, without "Bearer".
+  inject:
+    header: Authorization
+    prefix: ""
+  key:
+    read: Personal API key from Linear → Settings → Account → Security & access → Personal API keys
+    manage: Personal API key of a workspace admin
+hosts: [api.linear.app]
+rate_limit:
+  per_minute: 40   # Linear allows 2,500 requests an hour per user for API keys
+# workspace: the workspace role (owner, admin, member, guest, app).
+# team: team membership (owner, member).
 resources: [workspace, team]
+capabilities:
+  list_accounts: true
+  invite: false
+  remove: false
 runtime: [cloud, runner]

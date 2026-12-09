@@ -1,3 +1,7 @@
 # Linear
 
-**Coming soon.** Invite people to your Linear workspace, add them to the right teams, and remove them when they leave. Linear is also a source of first-step signals, such as a new hire's first issue.
+See who is in your Linear workspace: members, pending invitations, each person's role (owner, admin, member, guest), and the teams they're in.
+
+You need a **personal API key**: in Linear, Settings → Account → Security & access → Personal API keys. Give it read access. The key acts as you, so it sees what you can see.
+
+Inviting people and removing them is coming later.
