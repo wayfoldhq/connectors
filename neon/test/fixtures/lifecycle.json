@@ -1,0 +1,375 @@
+{
+  "source": "synthetic, shaped from the Neon OpenAPI spec v2 (neon.com/api_spec/release/v2.json, 2026-10-17). Re-record against a test org.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "member": {
+                "id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+                "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+                "org_id": "org-morning-bread-81040908",
+                "role": "admin",
+                "joined_at": "2026-01-12T09:00:00Z"
+              },
+              "user": {
+                "email": "sten@example.com",
+                "has_mfa": true
+              }
+            },
+            {
+              "member": {
+                "id": "4f1c2a9e-7b3d-4e8a-9c61-2d5e8f0a1b37",
+                "user_id": "9a3e5c71-2b84-4d6f-a0c9-7e1b3d5f2a68",
+                "org_id": "org-morning-bread-81040908",
+                "role": "editor",
+                "joined_at": "2026-03-02T11:15:00Z"
+              },
+              "user": {
+                "email": "ola@example.com",
+                "has_mfa": true
+              }
+            }
+          ],
+          "pagination": {
+            "sort_by": "joined_at",
+            "sort_order": "desc"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/invitations"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "invitations": [
+            {
+              "id": "db8faf32-b07f-4b0f-94c8-5c288909f5d3",
+              "email": "kari@example.com",
+              "org_id": "org-morning-bread-81040908",
+              "invited_by": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+              "role": "viewer",
+              "invited_at": "2026-10-01T08:30:00Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "member": {
+                "id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+                "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+                "org_id": "org-morning-bread-81040908",
+                "role": "admin",
+                "joined_at": "2026-01-12T09:00:00Z"
+              },
+              "user": {
+                "email": "sten@example.com",
+                "has_mfa": true
+              }
+            },
+            {
+              "member": {
+                "id": "4f1c2a9e-7b3d-4e8a-9c61-2d5e8f0a1b37",
+                "user_id": "9a3e5c71-2b84-4d6f-a0c9-7e1b3d5f2a68",
+                "org_id": "org-morning-bread-81040908",
+                "role": "editor",
+                "joined_at": "2026-03-02T11:15:00Z"
+              },
+              "user": {
+                "email": "ola@example.com",
+                "has_mfa": true
+              }
+            }
+          ],
+          "pagination": {
+            "sort_by": "joined_at",
+            "sort_order": "desc"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/invitations"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "invitations": [
+            {
+              "id": "db8faf32-b07f-4b0f-94c8-5c288909f5d3",
+              "email": "kari@example.com",
+              "org_id": "org-morning-bread-81040908",
+              "invited_by": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+              "role": "viewer",
+              "invited_at": "2026-10-01T08:30:00Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "member": {
+                "id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+                "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+                "org_id": "org-morning-bread-81040908",
+                "role": "admin",
+                "joined_at": "2026-01-12T09:00:00Z"
+              },
+              "user": {
+                "email": "sten@example.com",
+                "has_mfa": true
+              }
+            },
+            {
+              "member": {
+                "id": "4f1c2a9e-7b3d-4e8a-9c61-2d5e8f0a1b37",
+                "user_id": "9a3e5c71-2b84-4d6f-a0c9-7e1b3d5f2a68",
+                "org_id": "org-morning-bread-81040908",
+                "role": "editor",
+                "joined_at": "2026-03-02T11:15:00Z"
+              },
+              "user": {
+                "email": "ola@example.com",
+                "has_mfa": true
+              }
+            }
+          ],
+          "pagination": {
+            "sort_by": "joined_at",
+            "sort_order": "desc"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PATCH",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members/4f1c2a9e-7b3d-4e8a-9c61-2d5e8f0a1b37",
+        "body": {
+          "role": "viewer"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "4f1c2a9e-7b3d-4e8a-9c61-2d5e8f0a1b37",
+          "user_id": "9a3e5c71-2b84-4d6f-a0c9-7e1b3d5f2a68",
+          "org_id": "org-morning-bread-81040908",
+          "role": "viewer",
+          "joined_at": "2026-03-02T11:15:00Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "member": {
+                "id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+                "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+                "org_id": "org-morning-bread-81040908",
+                "role": "admin",
+                "joined_at": "2026-01-12T09:00:00Z"
+              },
+              "user": {
+                "email": "sten@example.com",
+                "has_mfa": true
+              }
+            },
+            {
+              "member": {
+                "id": "4f1c2a9e-7b3d-4e8a-9c61-2d5e8f0a1b37",
+                "user_id": "9a3e5c71-2b84-4d6f-a0c9-7e1b3d5f2a68",
+                "org_id": "org-morning-bread-81040908",
+                "role": "viewer",
+                "joined_at": "2026-03-02T11:15:00Z"
+              },
+              "user": {
+                "email": "ola@example.com",
+                "has_mfa": true
+              }
+            }
+          ],
+          "pagination": {
+            "sort_by": "joined_at",
+            "sort_order": "desc"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "member": {
+                "id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+                "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+                "org_id": "org-morning-bread-81040908",
+                "role": "admin",
+                "joined_at": "2026-01-12T09:00:00Z"
+              },
+              "user": {
+                "email": "sten@example.com",
+                "has_mfa": true
+              }
+            },
+            {
+              "member": {
+                "id": "4f1c2a9e-7b3d-4e8a-9c61-2d5e8f0a1b37",
+                "user_id": "9a3e5c71-2b84-4d6f-a0c9-7e1b3d5f2a68",
+                "org_id": "org-morning-bread-81040908",
+                "role": "viewer",
+                "joined_at": "2026-03-02T11:15:00Z"
+              },
+              "user": {
+                "email": "ola@example.com",
+                "has_mfa": true
+              }
+            }
+          ],
+          "pagination": {
+            "sort_by": "joined_at",
+            "sort_order": "desc"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members/4f1c2a9e-7b3d-4e8a-9c61-2d5e8f0a1b37"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {}
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "member": {
+                "id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+                "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+                "org_id": "org-morning-bread-81040908",
+                "role": "admin",
+                "joined_at": "2026-01-12T09:00:00Z"
+              },
+              "user": {
+                "email": "sten@example.com",
+                "has_mfa": true
+              }
+            }
+          ],
+          "pagination": {
+            "sort_by": "joined_at",
+            "sort_order": "desc"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/invitations"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "invitations": [
+            {
+              "id": "db8faf32-b07f-4b0f-94c8-5c288909f5d3",
+              "email": "kari@example.com",
+              "org_id": "org-morning-bread-81040908",
+              "invited_by": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+              "role": "viewer",
+              "invited_at": "2026-10-01T08:30:00Z"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

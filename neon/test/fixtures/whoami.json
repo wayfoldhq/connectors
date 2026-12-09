@@ -1,0 +1,47 @@
+{
+  "source": "synthetic, shaped from the Neon OpenAPI spec v2 (neon.com/api_spec/release/v2.json, 2026-10-17). WhoAmI with a personal API key of sten@example.com (an admin in the sync fixture). Re-record against a test org.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/auth"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "account_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+          "auth_method": "api_key_user"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/users/me"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+          "email": "sten@example.com",
+          "login": "sten",
+          "name": "Sten",
+          "last_name": "",
+          "image": "",
+          "active_seconds_limit": 0,
+          "projects_limit": 0,
+          "branches_limit": 0,
+          "max_autoscaling_limit": 0,
+          "auth_accounts": [],
+          "plan": "business"
+        }
+      }
+    }
+  ]
+}

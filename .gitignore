@@ -1,0 +1,4 @@
+# Compiled plugins
+build/
+*.wasm
+.DS_Store

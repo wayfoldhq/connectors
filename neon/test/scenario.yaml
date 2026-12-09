@@ -1,0 +1,5 @@
+# Test connection config and the replayed scenarios (fixtures in test/fixtures/).
+config: { org_id: org-morning-bread-81040908 }
+lifecycle:
+  fixture: lifecycle
+  intent: { account: { email: ola@example.com }, resource: { kind: organization, externalId: org-morning-bread-81040908 }, role: viewer }

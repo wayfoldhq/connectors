@@ -1,0 +1,159 @@
+{
+  "source": "synthetic, shaped from the Neon OpenAPI spec v2 (neon.com/api_spec/release/v2.json, 2026-10-17). Onboarding: invite a new person, then verify the pending invitation. Re-record against a test org.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "member": {
+                "id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+                "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+                "org_id": "org-morning-bread-81040908",
+                "role": "admin",
+                "joined_at": "2026-01-12T09:00:00Z"
+              },
+              "user": {
+                "email": "sten@example.com",
+                "has_mfa": true
+              }
+            }
+          ],
+          "pagination": {
+            "sort_by": "joined_at",
+            "sort_order": "desc"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/invitations"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "invitations": [
+            {
+              "id": "db8faf32-b07f-4b0f-94c8-5c288909f5d3",
+              "email": "kari@example.com",
+              "org_id": "org-morning-bread-81040908",
+              "invited_by": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+              "role": "viewer",
+              "invited_at": "2026-10-01T08:30:00Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/invitations",
+        "body": {
+          "invitations": [
+            {
+              "email": "new.hire@example.com",
+              "role": "editor"
+            }
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "invitations": [
+            {
+              "id": "5e0c7a41-93d2-4b8f-a6e1-0f4d2c9b8a73",
+              "email": "new.hire@example.com",
+              "org_id": "org-morning-bread-81040908",
+              "invited_by": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+              "role": "editor",
+              "invited_at": "2026-10-18T09:00:00Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "member": {
+                "id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+                "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+                "org_id": "org-morning-bread-81040908",
+                "role": "admin",
+                "joined_at": "2026-01-12T09:00:00Z"
+              },
+              "user": {
+                "email": "sten@example.com",
+                "has_mfa": true
+              }
+            }
+          ],
+          "pagination": {
+            "sort_by": "joined_at",
+            "sort_order": "desc"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/invitations"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "invitations": [
+            {
+              "id": "db8faf32-b07f-4b0f-94c8-5c288909f5d3",
+              "email": "kari@example.com",
+              "org_id": "org-morning-bread-81040908",
+              "invited_by": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+              "role": "viewer",
+              "invited_at": "2026-10-01T08:30:00Z"
+            },
+            {
+              "id": "5e0c7a41-93d2-4b8f-a6e1-0f4d2c9b8a73",
+              "email": "new.hire@example.com",
+              "org_id": "org-morning-bread-81040908",
+              "invited_by": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+              "role": "editor",
+              "invited_at": "2026-10-18T09:00:00Z"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

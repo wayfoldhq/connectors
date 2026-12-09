@@ -1,0 +1,37 @@
+# Neon connector
+
+For contributors. User-facing docs live in [docs/](docs/).
+
+Manages **organization membership** in [Neon](https://neon.com): list members and pending invitations, invite, change role, remove. Project-level access and Postgres roles are not covered yet.
+
+API reference: `https://neon.com/api_spec/release/v2.json` (base URL `https://console.neon.tech/api/v2`). Verified against the spec on 2026-10-17.
+
+## Test
+
+```sh
+bun test connectors/neon
+```
+
+`test/fixtures/lifecycle.json` is **synthetic** (shaped from the OpenAPI spec). Re-record it against a test organization before relying on it:
+
+```sh
+WAYFOLD_RECORD=1 \
+WAYFOLD_RECORD_TOKEN=<personal API key of a test-org admin> \
+WAYFOLD_RECORD_CONFIG='{"org_id":"org-…"}' \
+bun test connectors/neon -t lifecycle
+```
+
+Recording makes real changes: the lifecycle test changes the role of `ola@example.com` and then removes them. Edit the `intent` in `test/neon.test.ts` to point at a throwaway member of your test org, and redact real emails before committing.
+
+## API quirks
+
+- **Paths use the membership id** (`member.id`), not `user_id`.
+- **Email only.** Members have no name. `GET /members/{id}` returns no email, so we always go through the list.
+- **Invitations have no status.** The spec says the list may include accepted invitations; we treat an invitation as pending when its email is not a member. *Unconfirmed:* whether accepted invitations stay listed after the member is removed. If they do, a removed member will show as "invited". Check this with a live recording.
+- **No way to cancel an invitation** through the API. `revoke` on a pending invitation throws `unsupported` with a hint, and the engine turns it into a manual task.
+- **Organization API keys can't invite or remove.** Only a personal API key of an org admin can. Reads and role changes work with either.
+- **Roles:** `admin`, `editor`, `viewer`, `collaborator`; legacy orgs use `member` (alias for `editor`). Which ones an org accepts depends on its permission model.
+- The last admin cannot be removed or downgraded. Neon returns an error that we surface as-is.
+- **No expiring access.** Neon has no native expiry for org membership; Wayfold's engine handles expiry.
+- **Rate limit:** 700 requests/min per account; the manifest throttles to 600.
+- OAuth exists (`oauth2.neon.tech`), but only for Neon's commercial partners, so customers connect with an API key.

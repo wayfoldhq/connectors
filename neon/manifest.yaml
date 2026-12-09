@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
+id: neon
+name: Neon
+description: Neon organization membership and project sharing — see who is in your org, invite people, change roles, share projects and remove access.
+status: beta
+category: data
+brand:
+  color: "#00E599"
+  source: https://neon.com/brand
+auth:
+  type: api_key
+  # Neon's OAuth is limited to commercial partners, so customers connect with an API key.
+  key:
+    read: Organization API key, or a personal API key of an org member
+    manage: Personal API key of an organization admin (organization API keys cannot invite or remove)
+hosts: [console.neon.tech]
+rate_limit:
+  per_minute: 600   # Neon allows 700/min per account; leave headroom
+config:
+  org_id:
+    title: Organization ID
+    description: Found in the Neon Console under Organization settings, e.g. org-morning-bread-81040908.
+    pattern: "^[a-z0-9-]{1,60}$"
+resources: [organization, project]   # project: shared with one email; its only level is collaborator
+capabilities:
+  list_accounts: true
+  invite: true
+  set_role: [admin, editor, viewer, collaborator, member]   # member = legacy alias for editor
+  access_levels: [admin, editor, viewer, collaborator]      # most access first; when roles overlap, the higher wins
+  key_level: admin                                          # the key's owner must stay admin to invite and remove
+  remove: true
+  usage: false
+never: [read_data, delete_projects, billing]
+offboarding: [remove_from_org]
+runtime: [cloud, runner]
+contract: wayfold.connector.v1

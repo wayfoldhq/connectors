@@ -1,0 +1,51 @@
+{
+  "source": "synthetic, shaped from the Neon OpenAPI spec v2 (neon.com/api_spec/release/v2.json, 2026-10-17). After onboarding: the new hire accepted, so they are a member. Re-record against a test org.",
+  "interactions": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "https://console.neon.tech/api/v2/organizations/org-morning-bread-81040908/members?limit=100"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "members": [
+            {
+              "member": {
+                "id": "d57833f2-d308-4ede-9d2e-468d9d013d1b",
+                "user_id": "b107d689-6dd2-4c9a-8b9e-0b25e457cf56",
+                "org_id": "org-morning-bread-81040908",
+                "role": "admin",
+                "joined_at": "2026-01-12T09:00:00Z"
+              },
+              "user": {
+                "email": "sten@example.com",
+                "has_mfa": true
+              }
+            },
+            {
+              "member": {
+                "id": "8c2f4e19-6a7b-4d3c-b5e0-1f9a2d7c6e48",
+                "user_id": "3d7a9e52-1c4b-4f86-a2d3-9e0b5c7f1a64",
+                "org_id": "org-morning-bread-81040908",
+                "role": "editor",
+                "joined_at": "2026-10-19T08:12:00Z"
+              },
+              "user": {
+                "email": "new.hire@example.com",
+                "has_mfa": false
+              }
+            }
+          ],
+          "pagination": {
+            "sort_by": "joined_at",
+            "sort_order": "desc"
+          }
+        }
+      }
+    }
+  ]
+}

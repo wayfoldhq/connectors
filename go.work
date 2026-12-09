@@ -1,0 +1,8 @@
+go 1.27.1
+
+// During the spike, connectors build against the sibling wayfold checkout
+// (ADR 0024: "Working across two repos before v1").
+use (
+	./neon/go
+	../wayfold/sdk-go
+)
