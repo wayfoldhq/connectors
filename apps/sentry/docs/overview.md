@@ -1,12 +1,5 @@
 # Sentry
 
-Add people to your Sentry organization, put them on teams, and remove them when they leave.
+See who is in your Sentry organization, as what (owner, manager, admin, member or billing), and in which teams. Works on every Sentry plan.
 
-**Plan needed:** Sentry Business or Enterprise, with SAML single sign-on set up.
-
-**What it can't do**
-
-- Set a member's role yet. New members get your organization's default role.
-- Keep a removed member around. Removing someone in Sentry is permanent, and adding them back creates a new membership.
-
-<!-- @manifest:capabilities -->
+Owners and managers reach every team. Everyone else reaches the teams they're in, as contributor or team admin.

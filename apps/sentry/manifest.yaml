@@ -1,10 +1,9 @@
 # yaml-language-server: $schema=https://wayfold.dev/schema/manifest.v1.json
-# Config-only: the scim block below is the whole implementation.
 id: sentry
 version: 0.1.0
 contract: 1
 name: Sentry
-description: Sentry organization members and teams through Sentry's SCIM API — add people, put them on teams, and remove them when they leave.
+description: Sentry organization members, their roles, and their teams — see who is in your organization, as what, and in which teams. Any plan.
 status: beta
 category: observability
 brand:
@@ -13,27 +12,31 @@ brand:
 auth:
   type: api_key
   key:
-    read: SCIM token from Settings → Auth (shown after you enable SCIM)
-    manage: Same token
-hosts: [sentry.io]
+    read: Auth token with member:read, team:read and org:read — a personal token (User settings → Personal Tokens) or an internal integration's token
+    manage: Auth token with member:admin
 config:
   organization_slug:
     title: Organization slug
-    description: The part after sentry.io/organizations/ in your Sentry URL, e.g. acme.
+    description: The part after sentry.io/organizations/ in your Sentry URL, or before .sentry.io, e.g. acme.
     pattern: "^[a-z0-9][a-z0-9_-]{0,49}$"
-resources: [app, group]
+  region:
+    title: Data region
+    description: us (the default) or de, for organizations stored in the EU.
+    required: false
+    pattern: "^(us|de)$"
+hosts: [us.sentry.io, de.sentry.io]
+rate_limit:
+  per_minute: 60
+# organization: the organization role (owner, manager, admin, member, billing).
+# team: team membership and its team role (admin, contributor).
+resources: [organization, team]
+# Owners and managers reach every team as team admin.
+inherits:
+  - from: organization
+    roles: [owner, manager]
+    to: team
 capabilities:
   list_accounts: true
-  invite: true
-  set_role: [user, member]
-  remove: true
-scim:
-  base_url: https://sentry.io/api/0/organizations/{organization_slug}/scim/v2
-  user_filter: 'userName eq "{email}"'
-  group_members_in_list: true
-  deprovision: delete          # Sentry removes the member either way; there is no deactivated state
-  page_size: 100               # Sentry's maximum
-  content_type: application/json
-never: [read_events, change_org_settings, billing]
-offboarding: [remove_from_org, remove_from_teams]
+  invite: false
+  remove: false
 runtime: [cloud, runner]

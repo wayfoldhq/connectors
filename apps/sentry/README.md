@@ -1,25 +1,27 @@
-# Sentry connector (config-only SCIM)
+# Sentry connector
 
 For contributors. User-facing docs live in [docs/](docs/).
 
-No code: `manifest.yaml`'s `scim` block drives the shared SCIM 2.0 plugin ([`scim/`](../scim/)). The host sends this manifest with every call. Verified against docs.sentry.io on 2026-10-17.
+Lists the people in a [Sentry](https://sentry.io) organization through Sentry's regular API, on any plan: members and pending invitations, each one's organization role, and the teams they're in with their team role. Inviting and removing come later. For SCIM (Business or Enterprise with SAML), see [`sentry-scim/`](../sentry-scim/).
+
+API: Sentry's REST API ([docs](https://docs.sentry.io/api/)), checked against its OpenAPI schema ([getsentry/sentry-api-schema](https://github.com/getsentry/sentry-api-schema)) on 2026-12-10.
 
 ## Test
 
 ```sh
-task check C=sentry   # the SCIM plugin through the host, replaying test/fixtures/lifecycle.json
-cargo test -p scim    # the plugin's own tests, including this fixture
+task test C=sentry
 ```
 
-`test/fixtures/lifecycle.json` is **synthetic**. Recording against a test workspace isn't in the Rust tooling yet.
+The tests answer from **example responses written from the schema**, not a recording. Replace them with a recording from a real organization when there is one.
 
-## Sentry SCIM quirks
+## API quirks
 
-- **Plan:** Business or Enterprise (not Trial), with SAML SSO enabled first.
-- **Base URL** includes the organization slug. Only `/scim/v2` exists. EU-hosted organizations may use a different host (unconfirmed); `hosts` only allows `sentry.io`.
-- **Removing is permanent.** `DELETE` and `active:false` both remove the member; there is no deactivated state. We use `deprovision: delete`, and granting again re-creates the member.
-- **No PUT**, and user PATCH only supports `active:false`. Team PATCH supports add/remove/replace members.
-- **userName is the email.** Names come back as `"N/A"`.
-- **Groups are teams.** They're created with no members, and team names get slugified.
-- **Roles:** `sentryOrgRole` (`billing`, `member`, `manager`; `admin` is no longer assignable on Business/Enterprise) isn't set yet. New members get the organization's default role.
-- **Page size max 100.** The filter supports `eq` only.
+- **Two regions, two hosts.** `us.sentry.io` and `de.sentry.io`; the connection's `region` picks one (`us` by default).
+- **Pages are in the `Link` header.** There is always a `rel="next"` link; `results="true"` says it has more, and its `cursor` is the next page's. `per_page` is at most 100.
+- **The members list includes invitations** (`pending`), expired ones (`expired`), and requests to join or to be invited (`inviteStatus` other than `approved`), which aren't access. Only approved, live invitations are listed, as invited.
+- **Someone without an account is named by their email**; that name is left out.
+- **A team member's `teamRole` is null** when it's the lowest their organization role gives: `admin` for an admin, `contributor` otherwise.
+- **Owners and managers are global**: they reach every team as team admin (the schema's role list, `isGlobal` and `minimumTeamRole`). The manifest's `inherits` says so, and their team memberships aren't grants of their own. `admin` is retired but still held by some members; it isn't global.
+- **Teams are listed with `detailed=0`**, which leaves out each team's projects and their stats. A team's members are read in full, every page, in the call that lists the team: about one request per team.
+- **Errors are `{ detail }`.** A missing scope gets 403.
+- *Unconfirmed:* the rate limits for these endpoints (Sentry limits per token and endpoint and says so in `X-Sentry-Rate-Limit-*` headers).

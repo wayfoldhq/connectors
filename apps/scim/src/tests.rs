@@ -547,12 +547,12 @@ fn a_manifest_without_a_scim_block_is_refused() {
 
 // --- The SCIM connectors' recorded lifecycles -------------------------------------
 //
-// These manifests repeat the settings in sentry/ and slack/; `task check`
+// These manifests repeat the settings in sentry-scim/ and slack/; `task check`
 // replays the same fixtures with the real manifest.yaml through the host.
 
 fn sentry() -> Value {
     json!({
-        "id": "sentry",
+        "id": "sentry-scim",
         "name": "Sentry",
         "config": { "organization_slug": { "pattern": "^[a-z0-9][a-z0-9_-]{0,49}$" } },
         "scim": {
@@ -605,7 +605,7 @@ fn sentry_lifecycle_replays() {
     let run = Run::from_fixture(
         &["sentry.io"],
         &[("organization_slug", "acme")],
-        fixture(folder("sentry"), "lifecycle"),
+        fixture(folder("sentry-scim"), "lifecycle"),
     )
     .with_manifest(sentry());
 
@@ -613,7 +613,7 @@ fn sentry_lifecycle_replays() {
         by_email("kari@example.com"),
         ResourceRef {
             kind: "app".into(),
-            external_id: "sentry".into(),
+            external_id: "sentry-scim".into(),
             name: String::new(),
         },
         "user",
@@ -634,7 +634,7 @@ fn a_setting_outside_the_manifests_pattern_is_refused() {
     let run = Run::from_fixture(
         &["sentry.io"],
         &[("organization_slug", "Not A Slug")],
-        fixture(folder("sentry"), "lifecycle"),
+        fixture(folder("sentry-scim"), "lifecycle"),
     )
     .with_manifest(sentry());
 

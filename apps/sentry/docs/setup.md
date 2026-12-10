@@ -1,13 +1,13 @@
 # Connect Sentry
 
-1. In Sentry, go to **Settings → Auth** and set up SAML single sign-on if it isn't already.
-2. Turn on **SCIM** on the same page. Sentry shows a SCIM token and the SCIM URL.
-3. In Wayfold, open **Apps → Sentry → Connect**. Enter your organization slug (from the SCIM URL, e.g. `acme`) and paste the token.
+1. In Sentry, create an auth token with the scopes `member:read`, `team:read` and `org:read`: under **User settings → Personal Tokens**, or as an internal integration (**Settings → Developer Settings → Custom Integrations**) for a token that isn't tied to a person.
+2. Add the app to `wayfold.yaml` with your organization slug, the part after `sentry.io/organizations/` in your Sentry URL. For an organization stored in the EU, add `region: de`.
 
-## Runner
+   ```yaml
+   apps:
+     sentry:
+       connector: sentry
+       config: { organization_slug: acme }
+   ```
 
-```sh
-wayfold-runner secrets set sentry
-```
-
-The runner needs outbound HTTPS to `sentry.io`.
+3. Store the token with `wayfold secrets set sentry`, then run `wayfold accounts sentry`.

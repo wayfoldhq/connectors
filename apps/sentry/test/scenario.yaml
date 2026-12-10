@@ -1,4 +1,0 @@
-config: { organization_slug: acme }
-lifecycle:
-  fixture: lifecycle
-  intent: { account: { email: kari@example.com }, resource: { kind: app, externalId: sentry }, role: user }
