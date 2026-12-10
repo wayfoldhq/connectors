@@ -4,7 +4,8 @@
 //! For SCIM, see `sentry-scim`.
 //!
 //! Quirks that shape this connector:
-//! - US and EU (de) are separate hosts; the connection's `region` picks one.
+//! - US and EU are separate hosts (us.sentry.io, de.sentry.io); the
+//!   connection's `region` picks one: us, or eu (also de).
 //! - Pages are in the `Link` header, not the body: `rel="next"` with
 //!   `results="true"` while there is more, and the next `cursor`.
 //! - The members list includes invitations (`pending`), expired ones
@@ -199,14 +200,17 @@ struct Connection<'a> {
 
 impl<'a> Connection<'a> {
     fn new(ctx: &'a Ctx) -> Result<Connection<'a>> {
-        let region = ctx.config("region").unwrap_or("us");
-
-        if region != "us" && region != "de" {
-            return Err(Error::new(
-                Code::InvalidRequest,
-                format!("region should be us or de, not {region:?}"),
-            ));
-        }
+        // Sentry's EU region is de.sentry.io; people call it eu.
+        let region = match ctx.config("region").unwrap_or("us") {
+            "us" => "us",
+            "eu" | "de" => "de",
+            other => {
+                return Err(Error::new(
+                    Code::InvalidRequest,
+                    format!("region should be us or eu, not {other:?}"),
+                ));
+            }
+        };
 
         let organization = ctx.config("organization_slug")?;
 

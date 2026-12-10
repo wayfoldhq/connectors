@@ -21,9 +21,9 @@ config:
     pattern: "^[a-z0-9][a-z0-9_-]{0,49}$"
   region:
     title: Data region
-    description: us (the default) or de, for organizations stored in the EU.
+    description: us (the default) or eu, for organizations stored in the EU (de.sentry.io; de works too).
     required: false
-    pattern: "^(us|de)$"
+    pattern: "^(us|eu|de)$"
 hosts: [us.sentry.io, de.sentry.io]
 rate_limit:
   per_minute: 60

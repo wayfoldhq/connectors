@@ -16,7 +16,7 @@ The tests answer from **example responses written from the schema**, not a recor
 
 ## API quirks
 
-- **Two regions, two hosts.** `us.sentry.io` and `de.sentry.io`; the connection's `region` picks one (`us` by default).
+- **Two regions, two hosts.** `us.sentry.io` and `de.sentry.io`; the connection's `region` picks one: `us` (the default) or `eu`, which Sentry calls `de` (both work).
 - **Pages are in the `Link` header.** There is always a `rel="next"` link; `results="true"` says it has more, and its `cursor` is the next page's. `per_page` is at most 100.
 - **The members list includes invitations** (`pending`), expired ones (`expired`), and requests to join or to be invited (`inviteStatus` other than `approved`), which aren't access. Only approved, live invitations are listed, as invited.
 - **Someone without an account is named by their email**; that name is left out.

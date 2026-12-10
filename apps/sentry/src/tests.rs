@@ -242,8 +242,21 @@ fn settings_are_checked() {
     assert!(all_accounts(&Sentry, &de.ctx).unwrap().is_empty());
     de.assert_all_used();
 
+    let eu = Run::new(
+        HOSTS,
+        &[("organization_slug", "acme"), ("region", "eu")],
+        vec![expect(
+            "GET",
+            "https://de.sentry.io/api/0/organizations/acme/members/?per_page=100",
+            answer(200, json!([])),
+        )],
+    );
+
+    assert!(all_accounts(&Sentry, &eu.ctx).unwrap().is_empty());
+    eu.assert_all_used();
+
     for config in [
-        vec![("organization_slug", "acme"), ("region", "eu")],
+        vec![("organization_slug", "acme"), ("region", "asia")],
         vec![("organization_slug", "https://sentry.io/acme")],
         vec![],
     ] {
