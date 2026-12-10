@@ -72,6 +72,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "dash0"
+version = "0.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "wayfold-connector",
+]
+
+[[package]]
 name = "either"
 version = "1.19.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
